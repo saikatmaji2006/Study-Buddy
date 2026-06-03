@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.env
+*.log
+tmp/
+uploads/
+.DS_Store
+Thumbs.db
+coverage/
+.vscode/
+notes_ref.txt
+*.docx

@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: notesshare-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: notesshare-redis
+    ports:
+      - '6379:6379'
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: notesshare-api
+    ports:
+      - '5000:5000'
+    env_file:
+      - ./backend/.env
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/notesshare
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - mongodb
+      - redis
+    volumes:
+      - ./backend/tmp:/app/tmp
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
