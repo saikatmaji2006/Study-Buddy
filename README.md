@@ -22,31 +22,31 @@ Unlike typical CRUD applications, NotesShare is architected with industry-standa
 
 ```mermaid
 graph TD
-    Client[Client App (React + Vite)]
+    Client["Client App (React + Vite)"]
     
     subgraph "Edge & Auth"
-        Firebase[Firebase Auth]
-        Gateway[Express App / API Gateway]
+        Firebase["Firebase Auth"]
+        Gateway["Express App / API Gateway"]
     end
     
     subgraph "Core Backend Services"
-        AuthSvc[Auth Service]
-        FeedSvc[Feed Service]
-        UploadSvc[Upload Service]
-        AdminSvc[Admin & Moderation]
-        NotificationSvc[Notification Service]
+        AuthSvc["Auth Service"]
+        FeedSvc["Feed Service"]
+        UploadSvc["Upload Service"]
+        AdminSvc["Admin & Moderation"]
+        NotificationSvc["Notification Service"]
     end
     
     subgraph "Async Worker Pipeline"
-        RedisQ[(Redis Queue)]
-        Worker[BullMQ Worker Node]
-        TFJS[TensorFlow.js / NSFWjs]
+        RedisQ[("Redis Queue")]
+        Worker["BullMQ Worker Node"]
+        TFJS["TensorFlow.js / NSFWjs"]
     end
     
     subgraph "Data & Storage Layer"
-        MongoDB[(MongoDB Atlas)]
-        RedisCache[(Redis Cache)]
-        Cloudinary[(Cloudinary Edge CDN)]
+        MongoDB[("MongoDB Atlas")]
+        RedisCache[("Redis Cache")]
+        Cloudinary[("Cloudinary Edge CDN")]
     end
 
     Client -- "JWT Auth" --> Firebase
