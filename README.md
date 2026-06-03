@@ -2,7 +2,7 @@
 
 > A production-oriented, full-stack platform engineered to solve academic resource fragmentation through secure content sharing, intelligent moderation, asynchronous processing, and high-performance data delivery.
 
-NotesShare is far more than a CRUD-based notes-sharing application. It is designed using backend engineering principles commonly found in modern web platforms, including event-driven processing, distributed caching, AI-powered moderation, role-based access control, cloud-native asset management, and performance-focused architecture.
+StudyBuddy is far more than a CRUD-based notes-sharing application. It is designed using backend engineering principles commonly found in modern web platforms, including event-driven processing, distributed caching, AI-powered moderation, role-based access control, cloud-native asset management, and performance-focused architecture.
 
 The platform enables students to discover, share, and manage academic resources through a Twitter/X-style feed while ensuring content quality, platform safety, and system scalability.
 
@@ -20,7 +20,7 @@ This creates several challenges:
 - Spam and inappropriate uploads
 - Slow retrieval as content volume grows
 
-NotesShare addresses these challenges through:
+StudyBuddy addresses these challenges through:
 
 - Centralized academic resource sharing
 - Controlled publishing workflows
@@ -145,7 +145,7 @@ Response
 
 This blocks the request thread and increases latency.
 
-NotesShare adopts an asynchronous architecture:
+StudyBuddy adopts an asynchronous architecture:
 
 ```text
 Upload Request
@@ -176,9 +176,9 @@ Benefits:
 
 # 🛡 Trust & Safety Architecture
 
-A major design goal of NotesShare is ensuring resource quality and platform safety.
+A major design goal of StudyBuddy is ensuring resource quality and platform safety.
 
-Unlike traditional resource-sharing systems where any registered user can immediately publish content, NotesShare implements a controlled publishing workflow.
+Unlike traditional resource-sharing systems where any registered user can immediately publish content, StudyBuddy implements a controlled publishing workflow.
 
 ---
 
@@ -291,7 +291,7 @@ Aggregation Query
 Response
 ```
 
-NotesShare uses scheduled computation:
+StudyBuddy uses scheduled computation:
 
 ```text
 Cron Job
@@ -428,7 +428,7 @@ Implemented safeguards include:
 The backend follows a Controller-Service-Model architecture.
 
 ```text
-notes-share/
+study-buddy/
 
 ├── backend/
 │
@@ -540,6 +540,7 @@ Verification ensures:
 - Analytics dashboard
 - Recommendation engine
 - Search indexing with Elasticsearch
+- AI Powered Tutor
 
 ---
 
