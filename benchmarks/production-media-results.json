@@ -1,0 +1,59 @@
+{
+  "checks": [
+    {
+      "format": "png",
+      "kind": "original",
+      "providerReturnedSignature": true,
+      "unsignedStatus": 401,
+      "signedStatus": 200,
+      "bytes": 201,
+      "passed": true
+    },
+    {
+      "format": "png",
+      "kind": "preview",
+      "providerReturnedSignature": true,
+      "unsignedStatus": 401,
+      "signedStatus": 200,
+      "bytes": 173,
+      "passed": true
+    },
+    {
+      "format": "pdf",
+      "kind": "original",
+      "providerReturnedSignature": true,
+      "unsignedStatus": 401,
+      "signedStatus": 200,
+      "bytes": 3199,
+      "passed": true
+    },
+    {
+      "format": "pdf",
+      "kind": "preview",
+      "providerReturnedSignature": true,
+      "unsignedStatus": 401,
+      "signedStatus": 200,
+      "bytes": 5330,
+      "passed": true
+    }
+  ],
+  "cleanup": [
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    }
+  ],
+  "errors": []
+}

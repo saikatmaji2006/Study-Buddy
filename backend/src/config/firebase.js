@@ -1,40 +1,36 @@
-import admin from 'firebase-admin';
+import { initializeApp, cert } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
 
 let firebaseApp = null;
 
 export const initFirebase = () => {
   if (firebaseApp) return firebaseApp;
+  if (process.env.NODE_ENV === 'production' && process.env.FIREBASE_AUTH_EMULATOR_HOST) throw new Error('Firebase emulator is forbidden in production');
 
   try {
     const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '{}');
 
     if (!serviceAccount.project_id) {
-      console.warn('Firebase: No valid service account found. Auth will be mocked in dev.');
-      return null;
+      throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON is required');
     }
 
-    firebaseApp = admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
+    firebaseApp = initializeApp({
+      credential: cert(serviceAccount),
     });
 
     console.log('Firebase Admin initialized');
     return firebaseApp;
   } catch (error) {
     console.error('Firebase init error:', error.message);
-    return null;
+    throw error;
   }
 };
 
 export const verifyIdToken = async (token) => {
   if (!firebaseApp) {
-    // Dev mode: return mock user
-    return {
-      uid: 'dev-user-001',
-      email: 'dev@example.com',
-      name: 'Dev User',
-    };
+    throw new Error('Firebase authentication is unavailable');
   }
-  return admin.auth().verifyIdToken(token);
+  return getAuth(firebaseApp).verifyIdToken(token, process.env.NODE_ENV === 'production');
 };
 
 export default { initFirebase, verifyIdToken };

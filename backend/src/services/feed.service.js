@@ -1,6 +1,23 @@
 import Post from '../models/Post.js';
+import { canonicalCourse, DEFAULT_COURSE } from './semester.service.js';
+import { randomUUID } from 'node:crypto';
 
 const CACHE_TTL = 60; // seconds
+const CACHE_VERSION_KEY = 'feed:version';
+
+const cacheVersion = async (redis) => {
+  if (!redis) return null;
+  try {
+    let version = await redis.get(CACHE_VERSION_KEY);
+    if (!version) {
+      await redis.set(CACHE_VERSION_KEY, randomUUID(), 'NX');
+      version = await redis.get(CACHE_VERSION_KEY);
+    }
+    return version;
+  } catch {
+    return null;
+  }
+};
 const DEFAULT_LIMIT = 20;
 
 // Dynamic import for ESM compatibility
@@ -17,14 +34,20 @@ const ensureRedis = async () => {
 };
 
 /**
- * Get feed for a specific section (For You tab).
+ * Get feed for the authenticated user's course and semester (For You tab).
  */
-export const getSectionFeed = async (section, page = 1, limit = DEFAULT_LIMIT) => {
+export const getPersonalFeed = async (course, semester, page = 1, limit = DEFAULT_LIMIT) => {
+  if (!course || !semester) return { posts: [], pagination: { page, limit, total: 0, pages: 0, hasMore: false } };
+  const normalized = canonicalCourse(course);
+  // Match legacy B.Tech CSE spellings while retaining the indexed canonical value for new posts.
+  const courseFilter = normalized === DEFAULT_COURSE ? { $in: [DEFAULT_COURSE, 'B.Tech CSE', 'BTech CSE', 'B.Tech. CSE', /^b[.\s]*tech[.\s]*cse$/i] } : normalized;
+  const filter = { course: courseFilter, semester, visible: true, status: 'ready' };
   const redis = await ensureRedis();
-  const cacheKey = `feed:section:${section}:${page}`;
+  const version = await cacheVersion(redis);
+  const cacheKey = version === null ? null : `feed:v${version}:academic:${encodeURIComponent(normalized)}:${encodeURIComponent(semester)}:${page}:${limit}`;
 
   // Try cache first
-  if (redis) {
+  if (cacheKey) {
     try {
       const cached = await redis.get(cacheKey);
       if (cached) {
@@ -38,13 +61,13 @@ export const getSectionFeed = async (section, page = 1, limit = DEFAULT_LIMIT) =
   const skip = (page - 1) * limit;
 
   const [posts, total] = await Promise.all([
-    Post.find({ section, visible: true, status: 'ready' })
-      .populate('author', 'name email avatar section course semester thanksCount')
-      .sort({ createdAt: -1 })
+    Post.find(filter)
+      .populate('author', 'name avatar course semester thanksCount')
+      .sort({ createdAt: -1, _id: -1 })
       .skip(skip)
       .limit(limit)
       .lean(),
-    Post.countDocuments({ section, visible: true, status: 'ready' }),
+    Post.countDocuments(filter),
   ]);
 
   const result = {
@@ -59,7 +82,7 @@ export const getSectionFeed = async (section, page = 1, limit = DEFAULT_LIMIT) =
   };
 
   // Cache result
-  if (redis) {
+  if (cacheKey) {
     try {
       await redis.setex(cacheKey, CACHE_TTL, JSON.stringify(result));
     } catch (err) {
@@ -71,13 +94,14 @@ export const getSectionFeed = async (section, page = 1, limit = DEFAULT_LIMIT) =
 };
 
 /**
- * Get global feed (Global tab) — all sections.
+ * Get global feed (Global tab) — all courses and semesters.
  */
 export const getGlobalFeed = async (page = 1, limit = DEFAULT_LIMIT) => {
   const redis = await ensureRedis();
-  const cacheKey = `feed:global:${page}`;
+  const version = await cacheVersion(redis);
+  const cacheKey = version === null ? null : `feed:v${version}:global:${page}:${limit}`;
 
-  if (redis) {
+  if (cacheKey) {
     try {
       const cached = await redis.get(cacheKey);
       if (cached) {
@@ -92,8 +116,8 @@ export const getGlobalFeed = async (page = 1, limit = DEFAULT_LIMIT) => {
 
   const [posts, total] = await Promise.all([
     Post.find({ visible: true, status: 'ready' })
-      .populate('author', 'name email avatar section course semester thanksCount')
-      .sort({ createdAt: -1 })
+      .populate('author', 'name avatar course semester thanksCount')
+      .sort({ createdAt: -1, _id: -1 })
       .skip(skip)
       .limit(limit)
       .lean(),
@@ -111,7 +135,7 @@ export const getGlobalFeed = async (page = 1, limit = DEFAULT_LIMIT) => {
     },
   };
 
-  if (redis) {
+  if (cacheKey) {
     try {
       await redis.setex(cacheKey, CACHE_TTL, JSON.stringify(result));
     } catch (err) {
@@ -125,26 +149,27 @@ export const getGlobalFeed = async (page = 1, limit = DEFAULT_LIMIT) => {
 /**
  * Get single post by ID.
  */
-export const getPostById = async (postId) => {
-  return Post.findById(postId)
-    .populate('author', 'name email avatar section course semester thanksCount')
+export const getPostById = async (postId, user) => {
+  const filter = { _id: postId };
+  if (user.role !== 'admin') {
+    filter.$or = [{ visible: true, status: 'ready' }, { author: user._id }];
+  }
+  return Post.findOne(filter)
+    .populate('author', 'name avatar course semester thanksCount')
     .lean();
 };
 
 /**
- * Invalidate feed cache for a section (call after new post).
+ * Invalidate feed caches (call after new post).
  */
-export const invalidateCache = async (section) => {
+export const invalidateCache = async () => {
   try {
     const redis = await ensureRedis();
     if (!redis) return;
-    const keys = await redis.keys('feed:*');
-    if (keys.length > 0) {
-      await redis.del(...keys);
-    }
+    await redis.set(CACHE_VERSION_KEY, randomUUID());
   } catch (err) {
-    // Silently fail
+    console.warn('Feed cache invalidation failed:', err.message);
   }
 };
 
-export default { getSectionFeed, getGlobalFeed, getPostById, invalidateCache };
+export default { getPersonalFeed, getGlobalFeed, getPostById, invalidateCache };

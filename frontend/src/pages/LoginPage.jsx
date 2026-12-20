@@ -1,26 +1,36 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { IoLogoGoogle, IoSunnyOutline, IoMoonOutline } from 'react-icons/io5';
 import toast from 'react-hot-toast';
+import AcademicFields from '../components/forms/AcademicFields';
 
 const LoginPage = () => {
-    const { loginWithGoogle, register, isAuthenticated, isRegistered } = useAuth();
+    const { loginWithGoogle, register, isAuthenticated, isRegistered, dbUser } = useAuth();
     const { theme, toggleTheme } = useTheme();
     const navigate = useNavigate();
+    const location = useLocation();
 
-    const [step, setStep] = useState('login'); // 'login' | 'register'
     const [formData, setFormData] = useState({
-        name: '', section: '', course: '', semester: '', year: '', session: '',
+        name: dbUser?.name || '', course: dbUser?.course || '', semester: dbUser?.semester || '',
     });
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        if (!dbUser) return;
+        setFormData(previous => ({
+            name: previous.name || dbUser.name || '',
+            course: previous.course || dbUser.course || '',
+            semester: previous.semester || dbUser.semester || '',
+        }));
+    }, [dbUser]);
+
 
     const handleGoogleLogin = async () => {
         setLoading(true);
         try {
             await loginWithGoogle();
-            setStep('register');
         } catch (err) {
             toast.error('Login failed. Please try again.');
         }
@@ -29,18 +39,15 @@ const LoginPage = () => {
 
     const handleRegister = async (e) => {
         e.preventDefault();
-        if (!formData.name || !formData.section || !formData.course) {
-            toast.error('Name, section and course are required');
+        if (!formData.name || !formData.course || !formData.semester) {
+            toast.error('Name, course and semester are required');
             return;
         }
         setLoading(true);
         try {
-            await register({
-                ...formData,
-                section: formData.section.toUpperCase(),
-            });
+            await register(formData);
             toast.success('Registration successful! Awaiting verification.');
-            navigate('/');
+            navigate(location.state?.from || '/', { replace: true });
         } catch (err) {
             toast.error(err.message || 'Registration failed');
         }
@@ -50,11 +57,6 @@ const LoginPage = () => {
     const handleChange = (e) => {
         setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     };
-
-    if (isAuthenticated && isRegistered) {
-        navigate('/');
-        return null;
-    }
 
     return (
         <div className="login-page">
@@ -70,7 +72,7 @@ const LoginPage = () => {
                     <p>Share academic notes with your classmates</p>
                 </div>
 
-                {step === 'login' && (
+                {!isAuthenticated && (
                     <>
                         <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: 24 }}>
                             Join today.
@@ -92,7 +94,7 @@ const LoginPage = () => {
                     </>
                 )}
 
-                {(step === 'register' || (isAuthenticated && !isRegistered)) && (
+                {isAuthenticated && !isRegistered && (
                     <>
                         <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: 24 }}>
                             Complete your profile
@@ -108,49 +110,7 @@ const LoginPage = () => {
                                 />
                             </div>
 
-                            <div className="form-group">
-                                <label className="form-label" htmlFor="reg-course">Course *</label>
-                                <input
-                                    type="text" id="reg-course" name="course" className="form-input"
-                                    value={formData.course} onChange={handleChange} placeholder="e.g. B.Tech CSE"
-                                    required
-                                />
-                            </div>
-
-                            <div className="form-group">
-                                <label className="form-label" htmlFor="reg-section">Section *</label>
-                                <input
-                                    type="text" id="reg-section" name="section" className="form-input"
-                                    value={formData.section} onChange={handleChange} placeholder="e.g. CSE-A"
-                                    required
-                                />
-                            </div>
-
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                                <div className="form-group">
-                                    <label className="form-label" htmlFor="reg-semester">Semester</label>
-                                    <input
-                                        type="text" id="reg-semester" name="semester" className="form-input"
-                                        value={formData.semester} onChange={handleChange} placeholder="e.g. 4"
-                                    />
-                                </div>
-
-                                <div className="form-group">
-                                    <label className="form-label" htmlFor="reg-year">Year</label>
-                                    <input
-                                        type="text" id="reg-year" name="year" className="form-input"
-                                        value={formData.year} onChange={handleChange} placeholder="e.g. 2nd"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="form-group">
-                                <label className="form-label" htmlFor="reg-session">Session</label>
-                                <input
-                                    type="text" id="reg-session" name="session" className="form-input"
-                                    value={formData.session} onChange={handleChange} placeholder="e.g. 2024-2028"
-                                />
-                            </div>
+                            <AcademicFields prefix="reg" course={formData.course} semester={formData.semester} onChange={handleChange} />
 
                             <button
                                 type="submit" className="btn btn-accent btn-full btn-lg"

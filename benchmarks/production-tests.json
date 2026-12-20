@@ -1,0 +1,258 @@
+{
+  "startedAt": "2026-12-18T13:33:33.932Z",
+  "options": {
+    "datasets": [
+      [
+        1000,
+        256
+      ]
+    ],
+    "repetitions": 3,
+    "seconds": 8,
+    "fixedVus": 16,
+    "capacityVus": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "hardware": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     ",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 16309932032
+  },
+  "versions": {
+    "node": "v24.12.0",
+    "k6": "k6.exe v0.54.0 (commit/baba871c8a, go1.23.1, windows/amd64)",
+    "mongo": "7.0.48",
+    "redis": "7.4.12",
+    "packages": {
+      "express": "4.22.3",
+      "mongoose": "9.13.6",
+      "ioredis": "5.11.1",
+      "bullmq": "5.81.6",
+      "firebase-admin": "see backend lockfile",
+      "cloudinary": "2.9.0",
+      "nsfwjs": "see backend lockfile",
+      "@tensorflow/tfjs": "4.22.0",
+      "sharp": "see backend lockfile",
+      "multer": "2.5.0",
+      "express-rate-limit": "see backend lockfile"
+    },
+    "mongoImage": "sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1",
+    "redisImage": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+  },
+  "datasets": [
+    {
+      "posts": 1000,
+      "users": 256,
+      "visible": 900,
+      "sections": 20,
+      "seedMs": 602.781500000001
+    }
+  ],
+  "load": [],
+  "mongo": [],
+  "queue": [],
+  "reliability": [],
+  "moderation": null,
+  "aborted": null,
+  "automatedTests": {
+    "numTotalTestSuites": 2,
+    "numPassedTestSuites": 2,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 14,
+    "numPassedTests": 14,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "snapshot": {
+      "added": 0,
+      "failure": false,
+      "filesAdded": 0,
+      "filesRemoved": 0,
+      "filesRemovedList": [],
+      "filesUnmatched": 0,
+      "filesUpdated": 0,
+      "matched": 0,
+      "total": 0,
+      "unchecked": 0,
+      "uncheckedKeysByFile": [],
+      "unmatched": 0,
+      "updated": 0,
+      "didUpdate": false
+    },
+    "startTime": 1797600825997,
+    "success": true,
+    "testResults": [
+      {
+        "assertionResults": [
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation rejects anonymous feed and admin access",
+            "status": "passed",
+            "title": "rejects anonymous feed and admin access",
+            "duration": 42.595500000000015,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation rejects non-admin account management",
+            "status": "passed",
+            "title": "rejects non-admin account management",
+            "duration": 32.81670000000008,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation allows verified authenticated student feed",
+            "status": "passed",
+            "title": "allows verified authenticated student feed",
+            "duration": 58.360900000000015,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation isolates page sizes in warm cache",
+            "status": "passed",
+            "title": "isolates page sizes in warm cache",
+            "duration": 129.40520000000004,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation rejects invalid pagination, profile, object ID and unsupported file",
+            "status": "passed",
+            "title": "rejects invalid pagination, profile, object ID and unsupported file",
+            "duration": 95.53149999999994,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation pending account cannot upload",
+            "status": "passed",
+            "title": "pending account cannot upload",
+            "duration": 11.642900000000054,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation rejects invalid admin filter",
+            "status": "passed",
+            "title": "rejects invalid admin filter",
+            "duration": 10.727399999999989,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation does not disclose an unpublished note to an unrelated student",
+            "status": "passed",
+            "title": "does not disclose an unpublished note to an unrelated student",
+            "duration": 39.82619999999997,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation rejects a malformed bearer token",
+            "status": "passed",
+            "title": "rejects a malformed bearer token",
+            "duration": 3.5131999999998698,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation rejects oversized multipart uploads",
+            "status": "passed",
+            "title": "rejects oversized multipart uploads",
+            "duration": 86.05839999999989,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation enforces the original route-level 10 uploads per minute limit",
+            "status": "passed",
+            "title": "enforces the original route-level 10 uploads per minute limit",
+            "duration": 97.84870000000001,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation rejects a spoofed PNG and invalid notification pagination",
+            "status": "passed",
+            "title": "rejects a spoofed PNG and invalid notification pagination",
+            "duration": 44.81829999999991,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation handles concurrent idempotent Thanks writes without lost counts",
+            "status": "passed",
+            "title": "handles concurrent idempotent Thanks writes without lost counts",
+            "duration": 910.1478000000002,
+            "failureMessages": [],
+            "meta": {}
+          },
+          {
+            "ancestorTitles": [
+              "API authorization and validation"
+            ],
+            "fullName": "API authorization and validation validates admin post pagination and completes the account lifecycle",
+            "status": "passed",
+            "title": "validates admin post pagination and completes the account lifecycle",
+            "duration": 427.7407999999996,
+            "failureMessages": [],
+            "meta": {}
+          }
+        ],
+        "startTime": 1797600826866,
+        "endTime": 1797600828858.7407,
+        "status": "passed",
+        "message": "",
+        "name": "C:/Users/SAIKAT/Desktop/Notes Sharing Platform/benchmarks/tests/api.test.js"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-18T13:33:49.225Z"
+}

@@ -1,0 +1,500 @@
+{
+  "startedAt": "2026-12-18T13:04:57.473Z",
+  "options": {
+    "datasets": [
+      [
+        100000,
+        5000
+      ]
+    ],
+    "repetitions": 3,
+    "seconds": 8,
+    "fixedVus": 16,
+    "capacityVus": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "hardware": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     ",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 16309932032
+  },
+  "versions": {
+    "node": "v22.20.0",
+    "k6": "k6.exe v0.54.0 (commit/baba871c8a, go1.23.1, windows/amd64)",
+    "mongo": "7.0.48",
+    "redis": "7.4.12",
+    "packages": {
+      "express": "4.22.1",
+      "mongoose": "8.23.0",
+      "ioredis": "5.10.0",
+      "bullmq": "5.70.2",
+      "firebase-admin": "see backend lockfile",
+      "cloudinary": "2.9.0",
+      "nsfwjs": "see backend lockfile",
+      "@tensorflow/tfjs": "4.22.0",
+      "sharp": "see backend lockfile",
+      "multer": "1.4.5-lts.2",
+      "express-rate-limit": "see backend lockfile"
+    },
+    "mongoImage": "sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1",
+    "redisImage": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+  },
+  "datasets": [
+    {
+      "posts": 100000,
+      "users": 5000,
+      "visible": 90000,
+      "sections": 20,
+      "seedMs": 6596.986200000001
+    }
+  ],
+  "load": [
+    {
+      "dataset": 100000,
+      "vus": 16,
+      "cacheEnabled": true,
+      "repeat": 1,
+      "phase": "mixed",
+      "seconds": 8,
+      "requestCount": 534,
+      "rps": 65.72672364394076,
+      "p50": 75.21119999999999,
+      "p95": 1200.2332199999996,
+      "p99": 1346.5789699999998,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 1038,
+        "feedReads": 393,
+        "authReads": 534,
+        "mongoWrites": 0,
+        "hits": 310,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 1.9438202247191012,
+      "feedReadsPerRequest": 0.7359550561797753,
+      "cacheHitRatio": 1,
+      "cpu": {
+        "apiCorePercent": 44.97363446480287,
+        "hostPercent": 85.68084644498768,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 246423552,
+        "peakApiHeapBytes": 165719432,
+        "hostUsedBytes": 13853675520
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "227MB / 220MB",
+          "CPUPerc": "0.26%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "a361364eae9f",
+          "MemPerc": "4.06%",
+          "MemUsage": "305.5MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "481MB / 300MB",
+          "PIDs": "47"
+        },
+        {
+          "BlockIO": "53.2kB / 8.19kB",
+          "CPUPerc": "0.38%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "a52bc17450f7",
+          "MemPerc": "0.08%",
+          "MemUsage": "5.801MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "12.5MB / 936MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 8124.5492,
+      "routeLatency": {
+        "route_my_notes": {
+          "avg": 255.9370210526315,
+          "med": 145.1333,
+          "p(50)": 145.1333,
+          "p(95)": 598.56308,
+          "p(99)": 651.3651999999998,
+          "max": 693.494,
+          "min": 43.8055
+        },
+        "route_section_feed": {
+          "max": 574.6041,
+          "min": 44.8355,
+          "avg": 139.70752030075187,
+          "med": 70.2185,
+          "p(50)": 70.2185,
+          "p(95)": 512.59756,
+          "p(99)": 545.1235200000001
+        },
+        "route_profile": {
+          "med": 74.7551,
+          "p(50)": 74.7551,
+          "p(95)": 337.85859,
+          "p(99)": 431.6539439999998,
+          "max": 464.1099,
+          "min": 47.2943,
+          "avg": 122.18682962962963
+        },
+        "route_leaderboard": {
+          "p(95)": 520.7755999999997,
+          "p(99)": 578.743136,
+          "max": 579.2699,
+          "min": 42.7318,
+          "avg": 140.61808275862074,
+          "med": 56.3522,
+          "p(50)": 56.3522
+        },
+        "route_bookmarks": {
+          "min": 51.2802,
+          "avg": 136.13315185185186,
+          "med": 81.8293,
+          "p(50)": 81.8293,
+          "p(95)": 415.5679799999999,
+          "p(99)": 510.62431199999986,
+          "max": 533.361
+        },
+        "route_notifications": {
+          "med": 85.0769,
+          "p(50)": 85.0769,
+          "p(95)": 570.1631049999997,
+          "p(99)": 648.981929,
+          "max": 653.2607,
+          "min": 58.6634,
+          "avg": 161.5125107142857
+        },
+        "route_global_feed": {
+          "max": 631.7831,
+          "min": 41.044,
+          "avg": 101.14994576271184,
+          "med": 63.92,
+          "p(50)": 63.92,
+          "p(95)": 420.2409399999997,
+          "p(99)": 584.594408
+        },
+        "route_search": {
+          "p(50)": 1190.5115,
+          "p(95)": 1393.662675,
+          "p(99)": 1476.6977200000001,
+          "max": 1491.0107,
+          "min": 562.5748,
+          "avg": 1100.543692857143,
+          "med": 1190.5115
+        }
+      },
+      "routeCounts": {
+        "route_count_leaderboard": 29,
+        "route_count_search": 56,
+        "route_count_profile": 27,
+        "route_count_global_feed": 177,
+        "route_count_my_notes": 57,
+        "route_count_bookmarks": 27,
+        "route_count_section_feed": 133,
+        "route_count_notifications": 28
+      }
+    },
+    {
+      "dataset": 100000,
+      "vus": 16,
+      "cacheEnabled": true,
+      "repeat": 2,
+      "phase": "mixed",
+      "seconds": 8,
+      "requestCount": 530,
+      "rps": 63.34385442884275,
+      "p50": 73.78264999999999,
+      "p95": 1158.1002749999993,
+      "p99": 1371.1429200000005,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 1027,
+        "feedReads": 391,
+        "authReads": 530,
+        "mongoWrites": 0,
+        "hits": 311,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 1.9377358490566037,
+      "feedReadsPerRequest": 0.7377358490566037,
+      "cacheHitRatio": 1,
+      "cpu": {
+        "apiCorePercent": 42.11495390795781,
+        "hostPercent": 84.94018686416838,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 244871168,
+        "peakApiHeapBytes": 64291400,
+        "hostUsedBytes": 13887508480
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "227MB / 220MB",
+          "CPUPerc": "0.28%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "a361364eae9f",
+          "MemPerc": "4.07%",
+          "MemUsage": "306.2MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "482MB / 303MB",
+          "PIDs": "47"
+        },
+        {
+          "BlockIO": "53.2kB / 8.19kB",
+          "CPUPerc": "0.33%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "a52bc17450f7",
+          "MemPerc": "0.08%",
+          "MemUsage": "5.797MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "13MB / 943MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 8367.0311,
+      "routeLatency": {
+        "route_section_feed": {
+          "p(95)": 502.94806999999986,
+          "p(99)": 547.155186,
+          "max": 548.1974,
+          "min": 32.9951,
+          "avg": 138.5883291044776,
+          "med": 67.86144999999999,
+          "p(50)": 67.86144999999999
+        },
+        "route_profile": {
+          "avg": 134.015132,
+          "med": 71.8643,
+          "p(50)": 71.8643,
+          "p(95)": 513.1294399999999,
+          "p(99)": 595.9378279999999,
+          "max": 620.9633,
+          "min": 55.0999
+        },
+        "route_notifications": {
+          "p(50)": 114.1245,
+          "p(95)": 553.41226,
+          "p(99)": 611.767128,
+          "max": 624.4622,
+          "min": 51.6395,
+          "avg": 212.40951851851858,
+          "med": 114.1245
+        },
+        "route_search": {
+          "p(99)": 1615.457471999999,
+          "max": 1843.129,
+          "min": 421.3441,
+          "avg": 1050.024156140351,
+          "med": 1063.4336,
+          "p(50)": 1063.4336,
+          "p(95)": 1411.6630599999999
+        },
+        "route_my_notes": {
+          "avg": 261.21471785714283,
+          "med": 141.45495,
+          "p(50)": 141.45495,
+          "p(95)": 670.8054999999999,
+          "p(99)": 907.5254000000014,
+          "max": 1165.3995,
+          "min": 39.09
+        },
+        "route_global_feed": {
+          "p(50)": 60.7397,
+          "p(95)": 513.8720399999997,
+          "p(99)": 559.655748,
+          "max": 595.4192,
+          "min": 32.1329,
+          "avg": 109.75142711864405,
+          "med": 60.7397
+        },
+        "route_bookmarks": {
+          "min": 52.7987,
+          "avg": 149.6407846153846,
+          "med": 74.25235,
+          "p(50)": 74.25235,
+          "p(95)": 559.1821,
+          "p(99)": 587.195675,
+          "max": 591.2063
+        },
+        "route_leaderboard": {
+          "p(95)": 527.1873149999999,
+          "p(99)": 584.615096,
+          "max": 598.1975,
+          "min": 33.5447,
+          "avg": 124.40617499999999,
+          "med": 59.348,
+          "p(50)": 59.348
+        }
+      },
+      "routeCounts": {
+        "route_count_profile": 25,
+        "route_count_global_feed": 177,
+        "route_count_notifications": 27,
+        "route_count_my_notes": 56,
+        "route_count_leaderboard": 28,
+        "route_count_section_feed": 134,
+        "route_count_search": 57,
+        "route_count_bookmarks": 26
+      }
+    },
+    {
+      "dataset": 100000,
+      "vus": 16,
+      "cacheEnabled": true,
+      "repeat": 3,
+      "phase": "mixed",
+      "seconds": 8,
+      "requestCount": 430,
+      "rps": 50.98550474985705,
+      "p50": 120.238,
+      "p95": 1219.0779499999996,
+      "p99": 1531.5496879999998,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 841,
+        "feedReads": 329,
+        "authReads": 430,
+        "mongoWrites": 0,
+        "hits": 253,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 1.955813953488372,
+      "feedReadsPerRequest": 0.7651162790697674,
+      "cacheHitRatio": 1,
+      "cpu": {
+        "apiCorePercent": 40.42461796598181,
+        "hostPercent": 89.40944666411252,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 245927936,
+        "peakApiHeapBytes": 66449896,
+        "hostUsedBytes": 13889630208
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "227MB / 239MB",
+          "CPUPerc": "0.32%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "a361364eae9f",
+          "MemPerc": "4.06%",
+          "MemUsage": "306.1MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "482MB / 305MB",
+          "PIDs": "47"
+        },
+        {
+          "BlockIO": "53.2kB / 8.19kB",
+          "CPUPerc": "0.33%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "a52bc17450f7",
+          "MemPerc": "0.08%",
+          "MemUsage": "5.809MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "13.5MB / 948MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 8433.7696,
+      "routeLatency": {
+        "route_global_feed": {
+          "p(95)": 516.5574599999998,
+          "p(99)": 615.6277080000001,
+          "max": 629.085,
+          "min": 36.3029,
+          "avg": 133.46954135338342,
+          "med": 69.6321,
+          "p(50)": 69.6321
+        },
+        "route_leaderboard": {
+          "p(95)": 494.857,
+          "p(99)": 638.9797200000002,
+          "max": 675.0104,
+          "min": 38.9629,
+          "avg": 172.6081761904762,
+          "med": 85.5372,
+          "p(50)": 85.5372
+        },
+        "route_section_feed": {
+          "p(50)": 64.99305,
+          "p(95)": 548.7316099999999,
+          "p(99)": 666.7178280000002,
+          "max": 676.4451,
+          "min": 36.329,
+          "avg": 153.15378833333335,
+          "med": 64.99305
+        },
+        "route_my_notes": {
+          "avg": 368.99736666666666,
+          "med": 292.1462,
+          "p(50)": 292.1462,
+          "p(95)": 737.2126199999998,
+          "p(99)": 786.6721240000002,
+          "max": 803.9423,
+          "min": 62.0879
+        },
+        "route_bookmarks": {
+          "max": 627.7904,
+          "min": 56.5051,
+          "avg": 272.9565631578947,
+          "med": 180.854,
+          "p(50)": 180.854,
+          "p(95)": 582.3991699999998,
+          "p(99)": 618.7121539999999
+        },
+        "route_search": {
+          "avg": 1187.9434884615387,
+          "med": 1149.1965500000001,
+          "p(50)": 1149.1965500000001,
+          "p(95)": 1544.119415,
+          "p(99)": 1704.908475,
+          "max": 1719.1617,
+          "min": 657.6792
+        },
+        "route_notifications": {
+          "avg": 168.56343333333334,
+          "med": 90.4734,
+          "p(50)": 90.4734,
+          "p(95)": 561.4723,
+          "p(99)": 683.7028600000001,
+          "max": 714.2605,
+          "min": 51.1653
+        },
+        "route_profile": {
+          "max": 562.3591,
+          "min": 41.4804,
+          "avg": 165.33086315789473,
+          "med": 124.3002,
+          "p(50)": 124.3002,
+          "p(95)": 471.5411799999998,
+          "p(99)": 544.195516
+        }
+      },
+      "routeCounts": {
+        "route_count_leaderboard": 21,
+        "route_count_search": 52,
+        "route_count_bookmarks": 19,
+        "route_count_global_feed": 133,
+        "route_count_notifications": 21,
+        "route_count_profile": 19,
+        "route_count_my_notes": 45,
+        "route_count_section_feed": 120
+      }
+    }
+  ],
+  "mongo": [],
+  "queue": [],
+  "reliability": [],
+  "moderation": null,
+  "aborted": null,
+  "finishedAt": "2026-12-18T13:05:48.739Z"
+}

@@ -1,156 +1,112 @@
-import { Worker } from 'bullmq';
+import { Worker, UnrecoverableError } from 'bullmq';
 import { getBullMQConnection } from '../config/redis.js';
-import { uploadOriginal, uploadPreview } from '../services/cloudinary.service.js';
+import { uploadOriginal, uploadPreview, deleteOriginal, deletePreview } from '../services/cloudinary.service.js';
 import { isImageSafe, loadModel } from '../services/nsfw.service.js';
 import { invalidateCache } from '../services/feed.service.js';
 import { createNotification } from '../services/notification.service.js';
+import { computeLeaderboard } from '../services/leaderboard.service.js';
 import Post from '../models/Post.js';
+import User from '../models/User.js';
+import { recoverUploads, cleanupOrphanedUploads } from '../services/upload.service.js';
 import fs from 'fs';
 import path from 'path';
+import { validateFileContent } from '../middleware/upload.js';
+import { scanUpload } from '../services/malware.service.js';
 
-const AUTO_APPROVE = process.env.AUTO_APPROVE_SAFE_POSTS !== 'false';
 
-/**
- * Process a single upload job.
- * Steps: Cloudinary original upload → Cloudinary preview → NSFW check → DB update
- */
-const processUpload = async (job) => {
-  const { postId, userId, files } = job.data;
-  console.log(`Processing upload job for post ${postId} with ${files.length} files`);
+const unsignedAssetUrl = url => url.replace(/\/s--[^/]+--\//, '/');
 
+const cleanupFiles = async (files) => {
+  await Promise.all(files.map(file => fs.promises.unlink(file.tempPath).catch(error => {
+    if (error.code !== 'ENOENT') console.warn('Temporary file cleanup failed:', error.message);
+  })));
+};
+
+export const processUpload = async (job) => {
+  const { postId, files } = job.data;
   const post = await Post.findById(postId);
-  if (!post) throw new Error(`Post ${postId} not found`);
+  if (!post || post.status !== 'processing') {
+    await cleanupFiles(files);
+    if (!post || post.status !== 'ready') throw new Error('Post no longer accepts processing');
+    return { postId, visible: post.visible, filesProcessed: post.files.length };
+  }
 
   let allSafe = true;
+  let visible = false;
   const updatedFiles = [];
+  const uploadedAssets = [];
 
-  for (let i = 0; i < files.length; i++) {
-    const file = files[i];
-    const progress = Math.round(((i + 1) / files.length) * 100);
+  try {
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      await validateFileContent(file.tempPath, file.mimetype);
+      const scan = await scanUpload(file.tempPath);
+      if (scan.infected) throw new UnrecoverableError('Malware detected in upload');
 
-    try {
-      // Verify temp file exists before attempting uploads
-      if (!fs.existsSync(file.tempPath)) {
-        throw new Error(`Temp file not found: ${file.tempPath}. File may have been deleted before worker picked up the job.`);
-      }
+      // Images require a successful moderation check. PDFs have already passed file validation and the configured malware scan.
+      const result = file.mimetype.startsWith('image/')
+        ? await isImageSafe(await fs.promises.readFile(file.tempPath))
+        : { safe: true };
+      const safe = result.safe;
+      allSafe = allSafe && safe;
 
-      // 1. Upload original file to Cloudinary for storage & download
-      let originalId = '';
-      let downloadUrl = '';
-      try {
-        const ext = path.extname(file.originalname);
-        const origPublicId = `post_${postId}_orig_${i}${ext}`;
-        console.log(`  [${i+1}/${files.length}] Uploading original to Cloudinary: ${file.originalname}`);
-        const origResult = await uploadOriginal(file.tempPath, origPublicId, file.mimetype);
-        originalId = origResult.publicId;
-        downloadUrl = origResult.downloadUrl;
-        console.log(`  [${i+1}/${files.length}] Original upload done: ${originalId}`);
-      } catch (origError) {
-        console.error(`  [${i+1}/${files.length}] Original upload failed: ${origError.message}`);
-      }
-
-      // 2. Generate preview via Cloudinary (first-page thumbnail for PDFs, optimized thumb for images)
-      let cloudId = '';
-      let previewUrl = '';
-      try {
-        const publicId = `post_${postId}_file_${i}`;
-
-        console.log(`  [${i+1}/${files.length}] Generating preview on Cloudinary...`);
-        const cloudResult = await uploadPreview(
-          file.tempPath,
-          publicId,
-          file.mimetype
-        );
-        cloudId = cloudResult.publicId;
-        previewUrl = cloudResult.previewUrl;
-        // If original upload failed, use preview URL as download fallback
-        if (!downloadUrl && previewUrl) {
-          downloadUrl = previewUrl;
-        }
-        console.log(`  [${i+1}/${files.length}] Preview done: ${previewUrl}`);
-      } catch (cloudError) {
-        console.error(`  [${i+1}/${files.length}] Preview upload failed: ${cloudError.message}`);
-      }
-
-      // 3. NSFW check on preview
-      let safe = true;
-      try {
-        if (file.mimetype.startsWith('image/')) {
-          const imageBuffer = fs.readFileSync(file.tempPath);
-          const result = await isImageSafe(imageBuffer);
-          safe = result.safe;
-        }
-      } catch (nsfwError) {
-        console.warn(`NSFW check failed for file ${i}:`, nsfwError.message);
-      }
-
-      if (!safe) allSafe = false;
+      const originalId = `post_${postId}_orig_${i}${path.extname(file.originalname)}`;
+      const original = await uploadOriginal(file.tempPath, originalId, file.mimetype);
+      uploadedAssets.push({ original: true, id: original.publicId, type: original.deliveryType });
+      const preview = await uploadPreview(file.tempPath, `post_${postId}_file_${i}`, file.mimetype);
+      uploadedAssets.push({ original: false, id: preview.publicId, type: preview.deliveryType });
+      if (!original.downloadUrl || !preview.previewUrl) throw new Error('File delivery URL missing');
+      if (process.env.NODE_ENV === 'production' && (original.deliveryType !== 'authenticated' || preview.deliveryType !== 'authenticated' || !original.format || !preview.format)) throw new Error('Protected asset metadata missing');
 
       updatedFiles.push({
-        cloudinaryOriginalId: originalId,
-        downloadUrl,
-        cloudinaryPublicId: cloudId,
-        previewUrl,
+        cloudinaryOriginalId: original.publicId,
+        downloadUrl: original.deliveryType === 'authenticated' ? unsignedAssetUrl(original.downloadUrl) : original.downloadUrl,
+        cloudinaryPublicId: preview.publicId,
+        previewUrl: preview.deliveryType === 'authenticated' ? unsignedAssetUrl(preview.previewUrl) : preview.previewUrl,
         filename: file.originalname,
         mimetype: file.mimetype,
         size: file.size,
         safe,
+        malwareScannedAt: scan.scanned ? new Date() : null,
+        deliveryType: original.deliveryType || 'upload',
+        originalFormat: original.format,
+        previewFormat: preview.format,
       });
-    } catch (fileError) {
-      console.error(`ERROR processing file ${i} (${file.originalname}):`, fileError.message);
-      console.error('  Full error:', fileError.stack || fileError);
-      updatedFiles.push({
-        cloudinaryOriginalId: '',
-        downloadUrl: '',
-        cloudinaryPublicId: '',
-        previewUrl: '',
-        filename: file.originalname,
-        mimetype: file.mimetype,
-        size: file.size,
-        safe: true,
-      });
+      await job.updateProgress(Math.round((i + 1) / files.length * 100));
     }
 
-    // Cleanup temp file
-    try {
-      if (fs.existsSync(file.tempPath)) {
-        fs.unlinkSync(file.tempPath);
-      }
-    } catch (cleanupError) {
-      console.warn(`Cleanup failed for ${file.tempPath}:`, cleanupError.message);
-    }
-
-    await job.updateProgress(progress);
+    const verifiedAuthor = await User.exists({ _id: post.author, status: 'verified', deletedAt: null });
+    visible = process.env.AUTO_APPROVE_SAFE_POSTS !== 'false' && allSafe && Boolean(verifiedAuthor);
+    const completed = await Post.findOneAndUpdate(
+      { _id: postId, status: 'processing' },
+      { $set: { files: updatedFiles, visible, flagged: !allSafe, status: 'ready' }, $unset: { stagedFiles: '' } },
+      { new: true }
+    );
+    if (!completed) throw new Error('Post was removed or changed during processing');
+  } catch (error) {
+    // Keep local inputs for retry and remove assets created by this attempt.
+    await Promise.allSettled(uploadedAssets.map(asset =>
+      asset.original ? deleteOriginal(asset.id, asset.type) : deletePreview(asset.id, asset.type)
+    ));
+    throw error;
   }
 
-  // Update post with processed files
-  const visible = AUTO_APPROVE && allSafe;
-  await Post.findByIdAndUpdate(postId, {
-    files: updatedFiles,
-    visible,
-    flagged: !allSafe,
-    status: 'ready',
-  });
-
-  // Invalidate feed cache
-  await invalidateCache(post.section);
-
-  // Notify admin if flagged
-  if (!allSafe) {
-    console.log(`Post ${postId} flagged for NSFW content`);
-  }
-
-  // Notify user if auto-approved
+  // Only remove staged input once the completed post has been stored.
+  await cleanupFiles(files);
+  await invalidateCache();
   if (visible) {
-    await createNotification({
-      recipient: post.author,
-      type: 'post_approved',
-      postId: post._id,
-      message: `Your notes on "${post.subject}" are now live!`,
-    });
+    await computeLeaderboard().catch(error => console.error('Leaderboard refresh:', error.message));
+    try {
+      await createNotification({
+        recipient: post.author,
+        type: 'post_approved',
+        postId: post._id,
+        message: `Your notes on "${post.subject}" are now live!`,
+      });
+    } catch (error) {
+      console.error('Upload notification failed:', error.message);
+    }
   }
-
-  console.log(`Upload job completed for post ${postId}. Visible: ${visible}`);
   return { postId, visible, filesProcessed: updatedFiles.length };
 };
 
@@ -158,13 +114,20 @@ const processUpload = async (job) => {
  * Start the upload worker.
  */
 export const startUploadWorker = () => {
+  loadModel().catch(console.warn);
   const { connection } = getBullMQConnection();
 
+  const concurrency = Number(process.env.UPLOAD_WORKER_CONCURRENCY || 2);
+  const jobsPerMinute = Number(process.env.UPLOAD_JOBS_PER_MINUTE || 5);
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 16 ||
+      !Number.isInteger(jobsPerMinute) || jobsPerMinute < 1 || jobsPerMinute > 1000) {
+    throw new Error('Invalid upload worker capacity settings');
+  }
   const worker = new Worker('upload', processUpload, {
     connection,
-    concurrency: 2,
+    concurrency,
     limiter: {
-      max: 5,
+      max: jobsPerMinute,
       duration: 60000,
     },
   });
@@ -175,9 +138,10 @@ export const startUploadWorker = () => {
 
   worker.on('failed', (job, err) => {
     console.error(`Job ${job?.id} failed:`, err.message);
-    // Mark post as failed
-    if (job?.data?.postId) {
-      Post.findByIdAndUpdate(job.data.postId, { status: 'failed' }).catch(console.error);
+    if (job?.data?.postId && (err.name === 'UnrecoverableError' || job.attemptsMade >= (job.opts.attempts || 1))) {
+      Post.updateOne({ _id: job.data.postId, status: 'processing' }, { $set: { status: 'failed', visible: false }, $unset: { stagedFiles: '' } })
+        .then(() => cleanupFiles(job.data.files || []))
+        .catch(console.error);
     }
   });
 
@@ -185,11 +149,26 @@ export const startUploadWorker = () => {
     console.error('Worker error:', err.message);
   });
 
+  let recovering = false;
+  const recover = async () => {
+    if (recovering) return;
+    recovering = true;
+    try { await recoverUploads(); } catch (error) { console.error('Upload recovery:', error.message); }
+    finally { recovering = false; }
+  };
+  const timer = setInterval(recover, 30000);
+  timer.unref();
+  let cleaning = false;
+  const cleanupTimer = setInterval(async () => {
+    if (cleaning) return;
+    cleaning = true;
+    try { await cleanupOrphanedUploads(); } catch (error) { console.error('Staged upload cleanup:', error.message); }
+    finally { cleaning = false; }
+  }, 60 * 60 * 1000);
+  cleanupTimer.unref();
+  worker.once('closed', () => { clearInterval(timer); clearInterval(cleanupTimer); });
   console.log('Upload worker started');
   return worker;
 };
-
-// Load NSFW model at startup
-loadModel().catch(console.warn);
 
 export default { startUploadWorker };

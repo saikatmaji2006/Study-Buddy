@@ -1,614 +1,231 @@
-# 🚀 StudyBuddy — Scalable Full-Stack Academic Knowledge Sharing Platform
+# StudyBuddy
 
-> A production-oriented, full-stack platform engineered to solve academic resource fragmentation through secure content sharing, intelligent moderation, asynchronous processing, and high-performance data delivery.
+**A full-stack academic resource-sharing platform with personalized feeds, secure uploads and live contributor rankings.**
 
-StudyBuddy is far more than a CRUD-based notes-sharing application. It is designed using backend engineering principles commonly found in modern web platforms, including event-driven processing, distributed caching, AI-powered moderation, role-based access control, cloud-native asset management, and performance-focused architecture.
+[![CI](https://github.com/saikatmaji2006/Study-Buddy/actions/workflows/ci.yml/badge.svg)](https://github.com/saikatmaji2006/Study-Buddy/actions/workflows/ci.yml)
+![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![MongoDB](https://img.shields.io/badge/MongoDB-7-47A248?logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-BullMQ-DC382D?logo=redis&logoColor=white)
 
-The platform enables students to discover, share, and manage academic resources through a Twitter/X-style feed while ensuring content quality, platform safety, and system scalability.
+StudyBuddy centralizes lecture notes, PDFs and academic resources that students otherwise exchange through fragmented messaging groups. Students discover resources for their course and semester, search across the platform, save bookmarks and thank contributors. Administrators manage account verification, publishing moderation and permissions.
 
----
+**Benchmark snapshot:** 100K synthetic posts, 520 requests/sec, 76.5% lower feed P95, and 98.2% lower upload acknowledgement latency. [Measurement conditions](#measured-performance).
 
-# 🎯 Problem Statement
+[Engineering highlights](#engineering-highlights) · [Architecture](#architecture) · [Benchmarks](#measured-performance) · [Local setup](#local-development) · [Deployment](docs/deployment.md)
 
-Academic resources are often scattered across WhatsApp groups, Telegram channels, personal drives, and classroom chats.
+## Product preview
 
-This creates several challenges:
+![StudyBuddy personalized feed with academic notes](docs/screenshots/feed.png)
 
-- Difficulty discovering quality resources
-- Duplicate content sharing
-- No moderation or verification mechanisms
-- Spam and inappropriate uploads
-- Slow retrieval as content volume grows
+*Actual application screenshots captured with synthetic accounts and academic notes.*
 
-StudyBuddy addresses these challenges through:
+[Registration](docs/screenshots/registration.png) ? [Administrator dashboard](docs/screenshots/admin.png)
 
-- Centralized academic resource sharing
-- Controlled publishing workflows
-- AI-assisted moderation
-- Fast content discovery
-- Scalable backend infrastructure
+## Engineering highlights
 
----
+| Challenge | Implementation |
+|---|---|
+| Read-heavy feeds | Redis cache-aside with generation-based invalidation, compound MongoDB indexes and deterministic pagination |
+| Responsive uploads | BullMQ background processing, persistent staging, deterministic job IDs, idempotent requests, exponential retries and recovery |
+| Concurrent engagement | MongoDB transactions maintain Thanks membership, per-post counts, author totals and notifications; leaderboard snapshots refresh on each change |
+| Secure publishing | Firebase JWT authentication, verified-account publishing, RBAC, distributed rate limiting, file validation, ClamAV scanning, NSFWJS image moderation and authenticated Cloudinary delivery |
+| Operational reliability | Separate API and worker processes, readiness checks, graceful shutdown, persistent volumes, HTTPS reverse proxy and CI regression tests |
 
-# ✨ Core Highlights
+The application exposes authenticated REST APIs for profiles, academic catalog, personalized and global feeds, uploads, bookmarks, Thanks, notifications, rankings and administrator management.
 
-### Architecture & Scalability
+## Product features
 
-- ⚡ Asynchronous file processing using BullMQ + Redis
-- ⚡ Event-driven upload pipeline
-- ⚡ Redis-backed feed caching
-- ⚡ Precomputed leaderboard aggregations
-- ⚡ Cloud-native media delivery via Cloudinary
-- ⚡ Queue-based workload isolation
+- Registration with Btech CSE and eight semesters seeded in MongoDB.
+- Course-and-semester personalization alongside a global feed.
+- Verified students publish clean PDFs and images after asynchronous processing. Pending accounts can browse published notes.
+- Bookmarks, search, shareable note links, contributor notifications and live leaderboard updates.
+- Administrator dashboard for verifying, suspending, restoring, promoting and removing accounts, reviewing flagged uploads, and inspecting the semester catalog.
+- Responsive React interface with dark and light themes.
 
-### Trust & Safety
-
-- 🛡 Admin-controlled user verification workflow
-- 🛡 AI-powered NSFW content detection
-- 🛡 Role-Based Access Control (RBAC)
-- 🛡 Automated content flagging
-- 🛡 Secure publishing pipeline
-
-### Security
-
-- 🔒 Firebase JWT Authentication
-- 🔒 Express Validator request validation
-- 🔒 Helmet security headers
-- 🔒 Rate limiting & abuse prevention
-- 🔒 Secure file upload validation
-
-### Engineering Practices
-
-- 📦 Controller-Service-Model architecture
-- 📦 Separation of concerns
-- 📦 Background worker processing
-- 📦 Cached read-heavy endpoints
-- 📦 Modular backend design
-
----
-
-# 🏗 System Architecture
+## Architecture
 
 ```mermaid
-graph TD
-    Client["Client App (React + Vite)"]
-    
-    subgraph "Edge & Auth"
-        Firebase["Firebase Auth"]
-        Gateway["Express App / API Gateway"]
-    end
-    
-    subgraph "Core Backend Services"
-        AuthSvc["Auth Service"]
-        FeedSvc["Feed Service"]
-        UploadSvc["Upload Service"]
-        AdminSvc["Admin & Moderation"]
-        NotificationSvc["Notification Service"]
-    end
-    
-    subgraph "Async Worker Pipeline"
-        RedisQ[("Redis Queue")]
-        Worker["BullMQ Worker Node"]
-        TFJS["TensorFlow.js / NSFWjs"]
-    end
-    
-    subgraph "Data & Storage Layer"
-        MongoDB[("MongoDB Atlas")]
-        RedisCache[("Redis Cache")]
-        Cloudinary[("Cloudinary Edge CDN")]
-    end
+flowchart LR
+    Client["React / Vite"]
+    Edge["Caddy HTTPS"]
+    Auth["Firebase Auth"]
+    API["Express REST API"]
+    Mongo[("MongoDB Atlas")]
+    Redis[("Managed Redis")]
+    Worker["BullMQ worker"]
+    Stage[("Persistent staging")]
+    Scan["ClamAV + NSFWJS"]
+    Cloud["Cloudinary"]
 
-    Client -- "JWT Auth" --> Firebase
-    Client -- "REST API (Rate Limited)" --> Gateway
-    
-    Gateway --> AuthSvc
-    Gateway --> FeedSvc
-    Gateway --> UploadSvc
-    Gateway --> AdminSvc
-    Gateway --> NotificationSvc
-    
-    %% Caching Layer
-    FeedSvc -- "Check Cache (O(1))" --> RedisCache
-    RedisCache -. "Miss" .-> MongoDB
-    
-    %% Async Upload Flow
-    UploadSvc -- "Enqueue Job" --> RedisQ
-    RedisQ -- "Consume Job" --> Worker
-    Worker -- "Validate Content" --> TFJS
-    Worker -- "Upload & Transform" --> Cloudinary
-    Worker -- "Persist Metadata" --> MongoDB
-    
-    %% Cron Jobs
-    Cron[Leaderboard Cron Job] -. "Pre-compute Aggregations" .-> MongoDB
-    Cron -. "Update Cache" .-> RedisCache
+    Client -->|"Google sign-in"| Auth
+    Client -->|"JWT + HTTPS /api"| Edge
+    Edge --> API
+    API -->|"Verify token"| Auth
+    API -->|"Queries + transactions"| Mongo
+    API <-->|"Cache + rate limits"| Redis
+    API -->|"Persist input"| Stage
+    API -->|"Job ID + payload"| Redis
+    Redis --> Worker
+    Stage --> Worker
+    Worker --> Scan
+    Worker -->|"Authenticated assets"| Cloud
+    Worker -->|"Persist metadata"| Mongo
+    Worker -->|"Invalidate feed"| Redis
+    API -->|"Signed asset URLs"| Client
+    Client -->|"Authorized download"| Cloud
 ```
 
----
+**Upload lifecycle**
 
-# ⚡ High-Performance Upload Pipeline
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as REST API
+    participant M as MongoDB
+    participant Q as BullMQ / Redis
+    participant W as Worker
+    participant S as Cloudinary
 
-Traditional upload systems often perform all processing during the request lifecycle:
-
-```text
-Upload Request
-      ↓
-File Processing
-      ↓
-Image Analysis
-      ↓
-Cloud Upload
-      ↓
-Database Write
-      ↓
-Response
+    C->>A: Verified multipart upload + idempotency key
+    A->>M: Persist upload intent and processing status
+    A->>Q: Enqueue unique job
+    A-->>C: 201 Created post ID
+    Q->>W: Process staged content
+    W->>W: Validate, malware scan, image moderation
+    W->>S: Store original and preview
+    W->>M: Persist ready metadata and visibility
+    W->>Q: Invalidate cached feeds
+    C->>A: Fetch post / download link
+    A-->>C: Authorized, expiring signed URL
 ```
 
-This blocks the request thread and increases latency.
+If dispatch fails, the persisted intent remains available to the recovery worker. File processing retries use exponential backoff. A terminal failure remains hidden; unsafe or unclassifiable images require review.
 
-StudyBuddy adopts an asynchronous architecture:
+## Measured performance
 
-```text
-Upload Request
-      ↓
-Enqueue Job
-      ↓
-202 Accepted
-      ↓
+The project includes k6 workloads, deterministic datasets, MongoDB execution statistics, queue timing instrumentation and reproducible test scripts. The following results come from the December 2026 isolated production-hardening benchmark, before the academic-feed and immediate-leaderboard changes.
 
-Background Worker
-      ↓
-NSFW Analysis
-      ↓
-Cloudinary Upload
-      ↓
-Database Persistence
-```
+| Metric | Measured result |
+|---|---:|
+| Warm-cache API throughput | **520 requests/sec** |
+| Feed P95 latency with and without Redis | **44.6 ms vs 189.5 ms** (76.5% reduction) |
+| Feed-related MongoDB reads per request | **100% reduction** when warm |
+| Indexed 20-post feed | **20 documents examined** vs 100,000 in natural scan |
+| Upload acknowledgement P50 | **38.1 ms vs 2,062 ms** (98.2% reduction) |
+| Successful asynchronous processing | **18/18 jobs**, with stored file verification |
 
-Benefits:
+![Measured feed, index and queue comparisons](benchmarks/graphs/production-retest.png)
 
-- Fast API responses
-- Improved concurrency
-- Non-blocking Node.js execution
-- Better scalability under load
-- Worker isolation for heavy workloads
+Conditions: 100,000 synthetic posts, 5,000 synthetic user records, 16 concurrent simulated clients, three eight-second feed trials per mode. Queue measurements used a local storage adapter and an actual malware scanner, with the production worker limiter excluded from the comparison. Actual Cloudinary PNG/PDF protected delivery was tested separately. These are controlled experiments; live infrastructure latency and subsequent changes can affect results.
 
----
+The earlier capacity sweep also measured 508 requests/sec at 128 concurrent simulated clients for 30-second warm-cache runs. See the [historical report](benchmarks/report.md) and [hardening retest](benchmarks/production-readiness.md) for workload definitions, raw evidence, CPU/memory measurements, limitations and moderation evaluation.
 
-# 🛡 Trust & Safety Architecture
+## Testing and quality
 
-A major design goal of StudyBuddy is ensuring resource quality and platform safety.
+| Verification | Result |
+|---|---:|
+| Backend unit regression tests | 4/4 |
+| Isolated API integration tests | 17/17 |
+| Publishing policy checks | 6/6 |
+| Browser administrator workflow (earlier isolated run) | 17/17 |
+| Production-mode rate-limiting and readiness checks | 4/4 |
+| Concurrent Thanks, duplicate upload and queue recovery checks | 7/7 |
+| Real Cloudinary protected delivery | 4/4 assets verified |
+| Malware scanner integration | Benign fixture, EICAR detection and outage rejection passed |
+| Containerized HTTPS deployment smoke | 7/7 |
+| First administrator bootstrap | 3/3 |
 
-Unlike traditional resource-sharing systems where any registered user can immediately publish content, StudyBuddy implements a controlled publishing workflow.
+GitHub Actions runs unit tests, a Vite production build, application dependency audits and Firebase-emulated integration tests backed by isolated MongoDB and Redis containers. [API test evidence](benchmarks/academic-policy-results.json) · [Publishing tests](benchmarks/publishing-policy-results.json) · [Reproduce benchmarks](benchmarks/README.md).
 
----
+## Technology stack
 
-## Stage 1 — User Verification
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, React Router, Axios |
+| Backend | Node.js, Express, Mongoose, Firebase Admin |
+| Persistence | MongoDB replica set / Atlas, Redis |
+| Async processing | BullMQ, ClamAV, sharp, TensorFlow.js, NSFWJS, Cloudinary |
+| Testing and operations | Node test runner, Vitest, Supertest, k6, Docker Compose, Caddy, GitHub Actions |
 
-Every newly registered user enters a pending state.
-
-```text
-Student Registration
-         ↓
-Pending User
-         ↓
-Admin Review
-         ↓
-Verified User
-```
-
-Only verified users can publish academic resources.
-
-Benefits:
-
-- Prevents spam accounts
-- Controls platform access
-- Ensures accountability
-- Maintains content quality
-
----
-
-## Stage 2 — AI-Powered Content Moderation
-
-Every uploaded image is automatically analyzed before publication.
+## Repository layout
 
 ```text
-Upload
-   ↓
-BullMQ Worker
-   ↓
-TensorFlow.js
-   ↓
-NSFW Classification
-   ↓
-Safe / Flagged
-```
-
-Flagged content is routed for administrator review.
-
-Benefits:
-
-- Automated moderation
-- Reduced manual review workload
-- Safer platform environment
-- Prevention of inappropriate uploads
-
----
-
-# 📊 Redis Caching Strategy
-
-Read-heavy endpoints are aggressively cached.
-
-### Cached Endpoints
-
-- Global Feed
-- Section Feed
-- Leaderboard
-- Frequently accessed metadata
-
-Workflow:
-
-```text
-Client Request
-       ↓
-
-    Redis
-
- Cache Hit?
-   ↓     ↓
-
- YES     NO
-  ↓       ↓
-
-Response MongoDB
-            ↓
-
-        Store Cache
-            ↓
-
-         Response
-```
-
-Benefits:
-
-- Reduced database load
-- Faster response times
-- Improved scalability
-- Better user experience
-
----
-
-# 🏆 Precomputed Leaderboards
-
-Leaderboard generation is computationally expensive when performed on every request.
-
-Instead of:
-
-```text
-Request
-   ↓
-Aggregation Query
-   ↓
-Response
-```
-
-StudyBuddy uses scheduled computation:
-
-```text
-Cron Job
-    ↓
-Compute Rankings
-    ↓
-Store in Redis
-    ↓
-
-Request
-    ↓
-O(1) Retrieval
-```
-
-Benefits:
-
-- Consistent performance
-- Reduced aggregation overhead
-- Faster response delivery
-
----
-
-# ☁️ Cloud Asset Pipeline
-
-Media assets are managed through Cloudinary.
-
-Features:
-
-- Global CDN delivery
-- Automatic asset optimization
-- Image transformations
-- PDF thumbnail generation
-- Reduced frontend processing
-
-Pipeline:
-
-```text
-Upload
-   ↓
-Worker
-   ↓
-Cloudinary
-   ↓
-Thumbnail Generation
-   ↓
-Metadata Storage
-```
-
----
-
-# 🔒 Security Architecture
-
-Security is integrated throughout the platform.
-
-## Authentication
-
-- Firebase Authentication
-- JWT Verification
-- Stateless request validation
-
-## Authorization
-
-Role-based access control:
-
-```text
-Guest
-   ↓
-
-Student
-   ↓
-
-Verified Student
-   ↓
-
-Administrator
-```
-
-Permissions are enforced at route and service layers.
-
----
-
-## API Protection
-
-Implemented safeguards include:
-
-- Rate limiting
-- Request validation
-- Payload size restrictions
-- MIME type validation
-- Helmet security headers
-
----
-
-# 📡 Feature Overview
-
-## Student Features
-
-- Academic resource sharing
-- Twitter/X-style feed
-- Section-specific feeds
-- Resource discovery
-- Search functionality
-- Personal profile
-- Notifications
-- Leaderboards
-
----
-
-## Administrator Features
-
-- User verification
-- User management
-- Post moderation
-- Content approval
-- Flag review system
-- Dashboard analytics
-
----
-
-## Platform Features
-
-- Async processing
-- AI moderation
-- Redis caching
-- Queue architecture
-- Cloud storage
-- Secure authentication
-- Role-based authorization
-
----
-
-# 📂 Project Structure
-
-The backend follows a Controller-Service-Model architecture.
-
-```text
-study-buddy/
-
+Study-Buddy/
 ├── backend/
-│
-├── src/
-│   ├── config/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── services/
-│   ├── workers/
-│   ├── jobs/
-│   └── server.js
-│
+│   ├── src/
+│   │   ├── config/        # Database, Redis, Firebase and storage clients
+│   │   ├── middleware/    # Authentication, validation and rate limiting
+│   │   ├── models/        # MongoDB schemas and indexes
+│   │   ├── routes/        # REST API endpoints
+│   │   ├── services/      # Caching, ranking, media and upload orchestration
+│   │   ├── workers/       # Background job processing
+│   │   └── jobs/          # Scheduled leaderboard reconciliation
+│   ├── scripts/           # Bootstrap and data migrations
+│   └── test/              # Backend regression tests
 ├── frontend/
-│
-├── src/
-│   ├── api/
-│   ├── components/
-│   ├── pages/
-│   ├── context/
-│   └── styles/
+│   ├── src/               # React pages, components, contexts and API client
+│   ├── Dockerfile         # Vite build and Caddy runtime
+│   └── Caddyfile          # HTTPS, API proxy and SPA routing
+├── benchmarks/
+│   ├── scripts/           # k6, test fixtures, reliability and performance tooling
+│   ├── tests/             # Isolated HTTP integration tests
+│   ├── graphs/            # Measured performance visualizations
+│   └── report.md          # Baseline research and evidence
+├── docs/                  # Deployment and API reference
+├── .github/               # CI, dependency updates and contribution templates
+├── docker-compose.yml     # Local database services
+└── compose.production.yml # HTTPS web gateway, API, worker, scanner
 ```
 
-### Architectural Principles
+## Local development
 
-- Thin Controllers
-- Service-Oriented Business Logic
-- Background Worker Isolation
-- Separation of Concerns
-- Reusable Middleware
-- Modular Design
-
----
-
-# 🛠 Technology Stack
-
-| Layer | Technology |
-|---------|------------|
-| Frontend | React.js |
-| Build Tool | Vite |
-| Backend | Node.js |
-| API Framework | Express.js |
-| Database | MongoDB Atlas |
-| Cache | Redis |
-| Queue System | BullMQ |
-| Authentication | Firebase Auth |
-| Authorization | RBAC |
-| AI Moderation | TensorFlow.js |
-| NSFW Detection | NSFWJS |
-| Media Storage | Cloudinary |
-| Scheduling | Node-Cron |
-| Validation | Express Validator |
-| Security | Helmet |
-| Rate Limiting | Express Rate Limit |
-
----
-
-# 💡 Engineering Decisions
-
-## Why BullMQ?
-
-Heavy uploads should not block the request lifecycle.
-
-BullMQ allows expensive tasks such as:
-
-- NSFW analysis
-- Image processing
-- Cloud uploads
-
-to execute asynchronously.
-
----
-
-## Why Redis?
-
-Feed retrieval is significantly more frequent than content creation.
-
-Redis reduces database pressure and improves latency.
-
----
-
-## Why Precomputed Aggregations?
-
-Leaderboards are read frequently but change relatively slowly.
-
-Computing rankings ahead of time shifts expensive work away from user requests.
-
----
-
-## Why Verification-Based Publishing?
-
-Educational platforms require trust.
-
-Verification ensures:
-
-- Higher content quality
-- Reduced abuse
-- Controlled platform growth
-
----
-
-# 🚀 Future Improvements
-
-- Dockerized deployment
-- CI/CD pipelines using GitHub Actions
-- Automated testing suite
-- Real-time notifications via WebSockets
-- Distributed worker scaling
-- Analytics dashboard
-- Recommendation engine
-- Search indexing with Elasticsearch
-- AI Powered Tutor
-
----
-
-# 🚀 Local Development
-
-## Prerequisites
-
-- Node.js 18+
-- MongoDB Atlas / Local MongoDB
-- Redis
-- Firebase Project
-- Cloudinary Account
-
----
-
-## Installation
+**Prerequisites**: Node.js 24.12.0, npm, Docker Compose, and configured Firebase, Cloudinary, MongoDB and Redis services.
 
 ```bash
+git clone https://github.com/saikatmaji2006/Study-Buddy.git
+cd Study-Buddy
 npm run install:all
 ```
 
----
-
-## Environment Setup
-
-```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
-```
-
-Configure:
-
-- MongoDB URI
-- Redis URL
-- Firebase Credentials
-- Cloudinary Credentials
-
----
-
-## Start Development
+1. Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`.
+2. Configure Firebase Google authentication, Firebase Admin credentials, Cloudinary, MongoDB and Redis. Managed Redis TLS URLs use `rediss://`.
+3. For local databases, run `docker compose up -d --wait mongodb redis`. MongoDB is configured as a single-node replica set so transactions work.
+4. Start the application using the command below.
 
 ```bash
 npm run dev
 ```
 
-Runs:
+| Service | URL |
+|---|---|
+| React frontend | http://localhost:5173 |
+| API health | http://localhost:5000/api/health |
+| API readiness | http://localhost:5000/api/ready |
 
-Frontend → http://localhost:5173
+For a new installation, complete registration with your administrator account, then follow the [first-admin bootstrap procedure](docs/deployment.md#first-administrator). Use the dashboard for subsequent account management.
 
-Backend → http://localhost:5000
+### Run tests locally
 
----
+```bash
+npm test
+npm run build
+npm ci --prefix benchmarks
+docker compose -f benchmarks/compose.yml up -d --wait
+```
 
-# 👨‍💻 Key Engineering Concepts Demonstrated
+Run the integration profile using `BENCH_PROFILE=academic node benchmarks/scripts/run.mjs` on macOS/Linux or `$env:BENCH_PROFILE='academic'; node benchmarks/scripts/run.mjs` in PowerShell. The runner refuses production endpoints and uses Firebase Auth Emulator. Stop the dedicated test services afterward with `docker compose -f benchmarks/compose.yml down`.
 
-- Distributed Caching
-- Event-Driven Processing
-- Queue-Based Architectures
-- AI-Assisted Moderation
-- Role-Based Access Control
-- Secure Authentication
-- Background Workers
-- Cloud Asset Management
-- System Scalability
-- Backend Performance Optimization
+## Deployment
 
----
+The production Compose configuration builds the frontend, serves it over HTTPS with Caddy, and proxies `/api` to a private Express service. A separate worker shares a persistent staging volume with the API, and ClamAV runs on the internal network.
 
-## If you found this project interesting, feel free to explore the architecture, open issues, or contribute.
+See the **[deployment guide](docs/deployment.md)** for the required domain, environment configuration, first-admin provisioning, migrations, health verification and rollback. No public deployment URL is recorded in this repository.
 
-Built with a focus on scalable backend engineering, platform safety, and production-oriented system design.
+## Further reading
+
+- [REST API reference](docs/api.md)
+- [Production readiness and measurements](benchmarks/production-readiness.md)
+- [Complete performance audit](benchmarks/report.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Security reporting](SECURITY.md)

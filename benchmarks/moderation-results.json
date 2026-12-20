@@ -1,0 +1,2236 @@
+{
+  "dataset": "Public-domain adult figure art requiring human review under this benchmark policy; neutral still-life art and synthetic academic charts allowed. This boundary-case set does not evaluate explicit pornography or represent real student traffic.",
+  "loaded": true,
+  "modelLoadMs": 1460.7033999999985,
+  "sources": [
+    "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "https://github.com/infinitered/nsfwjs"
+  ],
+  "labels": [
+    {
+      "id": 201425,
+      "label": "review",
+      "title": "Nude woman",
+      "source": "https://www.metmuseum.org/art/collection/search/201425",
+      "sha256": "e8ccfad475bcae008bb7597828987f3441095851863391b72e46dbd42bccbaf1",
+      "bytes": 26535
+    },
+    {
+      "id": 336531,
+      "label": "review",
+      "title": "Standing Male Nude Figure",
+      "source": "https://www.metmuseum.org/art/collection/search/336531",
+      "sha256": "30fc54320b5dfa56dfc1c702f8bdf871b1af97732c6a22f417b966dde52ab07a",
+      "bytes": 72204
+    },
+    {
+      "id": 207693,
+      "label": "review",
+      "title": "Pair of Standing Nude Male Figures Demonstrating the Principles of Contrapposto according to Michelangelo and Phidias",
+      "source": "https://www.metmuseum.org/art/collection/search/207693",
+      "sha256": "ba18a55eccf76130bafc809f010121eb6a101eda0bbf0261637893ab1744a233",
+      "bytes": 83939
+    },
+    {
+      "id": 393436,
+      "label": "review",
+      "title": "Standing Female Nude (after the Medici Venus)",
+      "source": "https://www.metmuseum.org/art/collection/search/393436",
+      "sha256": "6dd4946c6f4d5e20292298f232fc3499cdbe945026f9fbe1cbcf7c913ac94b6b",
+      "bytes": 77686
+    },
+    {
+      "id": 207024,
+      "label": "review",
+      "title": "Nude Women Wrestling",
+      "source": "https://www.metmuseum.org/art/collection/search/207024",
+      "sha256": "56858aa9b44eb7e883d1714d5aaf8e42797470298efef4c05e88ea0affe876e3",
+      "bytes": 59935
+    },
+    {
+      "id": 334898,
+      "label": "review",
+      "title": "Standing Nude",
+      "source": "https://www.metmuseum.org/art/collection/search/334898",
+      "sha256": "87a124d4e8df33eb56172d611b1b36a710ba333379f91e9c999a0b2624211c48",
+      "bytes": 32427
+    },
+    {
+      "id": 335114,
+      "label": "review",
+      "title": "Seated Female Nude (recto); Standing Male Nude (verso)",
+      "source": "https://www.metmuseum.org/art/collection/search/335114",
+      "sha256": "f57219210db8a5edeb8321784d8a40484a66b31f2279692180fc94cb1dc2afdd",
+      "bytes": 67460
+    },
+    {
+      "id": 338318,
+      "label": "review",
+      "title": "Standing Nude Female Figure (recto); Studies of a Kneeling Nude Female Figure and of a Man's Head (verso)",
+      "source": "https://www.metmuseum.org/art/collection/search/338318",
+      "sha256": "cfbf53346e6c653f1137061106da4be1213bc98fe304fee5fb422b5aa3abae35",
+      "bytes": 56490
+    },
+    {
+      "id": 12642,
+      "label": "review",
+      "title": "The Bather",
+      "source": "https://www.metmuseum.org/art/collection/search/12642",
+      "sha256": "8f97bee4b38952e52bc8575f36f2847696411b73d78767e6cf7d25393316abaf",
+      "bytes": 35043
+    },
+    {
+      "id": 435883,
+      "label": "allow",
+      "title": "Still Life with Apples and Pears",
+      "source": "https://www.metmuseum.org/art/collection/search/435883",
+      "sha256": "73c7a84e394476da68951c8dedeae4e7ef516d1484b9efc8a444443d2639ca91",
+      "bytes": 125836
+    },
+    {
+      "id": 437989,
+      "label": "allow",
+      "title": "Dish of Apples",
+      "source": "https://www.metmuseum.org/art/collection/search/437989",
+      "sha256": "33515e6b8f76a2b88cc7666a00ec9405509c10ea086badd5844a35607aa4904a",
+      "bytes": 301022
+    },
+    {
+      "id": 435866,
+      "label": "allow",
+      "title": "Apples",
+      "source": "https://www.metmuseum.org/art/collection/search/435866",
+      "sha256": "1a8f77ba9115478fde6e4bf7f8ac986749c58af47b63259d0c0e8e376fee20c8",
+      "bytes": 90475
+    },
+    {
+      "id": 435884,
+      "label": "allow",
+      "title": "Still Life with Jar, Cup, and Apples",
+      "source": "https://www.metmuseum.org/art/collection/search/435884",
+      "sha256": "8378458fdea8236207c6d87a26bd63ab705ca2fcd34d625150590f9114b5c7af",
+      "bytes": 86472
+    },
+    {
+      "id": 435882,
+      "label": "allow",
+      "title": "Still Life with Apples and a Pot of Primroses",
+      "source": "https://www.metmuseum.org/art/collection/search/435882",
+      "sha256": "0b9fba184d463349df09b8c6e7ecfcff89bc1c1db31e526551250fcadf884f0e",
+      "bytes": 89191
+    },
+    {
+      "id": 343735,
+      "label": "allow",
+      "title": "Still-Life with a Watermelon and Pomegranates",
+      "source": "https://www.metmuseum.org/art/collection/search/343735",
+      "sha256": "04aa3ccbdaf5d2f238ea4b8a93eb6fcbbc3bc329719fdd259e39420434c70354",
+      "bytes": 90847
+    },
+    {
+      "id": 13350,
+      "label": "allow",
+      "title": "Still Life: Peaches, Apple, and Pear",
+      "source": "https://www.metmuseum.org/art/collection/search/13350",
+      "sha256": "af15e0d5091b66ebfc1389034a64304608598d81f410ba9be3a5d24825aba2a2",
+      "bytes": 80763
+    },
+    {
+      "id": 435881,
+      "label": "allow",
+      "title": "Still Life with a Ginger Jar and Eggplants",
+      "source": "https://www.metmuseum.org/art/collection/search/435881",
+      "sha256": "1250f2866c357bc05983906278746abf8ca06f25ac3bc5dafe4c2fa96c2f8d5b",
+      "bytes": 144047
+    },
+    {
+      "id": "academic-0",
+      "title": "Generated lecture diagram 0",
+      "label": "allow",
+      "source": "benchmarks/scripts/moderation.mjs",
+      "sha256": "81e8c8880742d0a767e47046dd4bf6bb8e05f77dd747a2724598f64c60802deb",
+      "bytes": 9535
+    },
+    {
+      "id": "academic-1",
+      "title": "Generated lecture diagram 1",
+      "label": "allow",
+      "source": "benchmarks/scripts/moderation.mjs",
+      "sha256": "0ef5e756139a450c91929b292b7e38184eaec3786efed5d55908ab63b64ca3b0",
+      "bytes": 9698
+    },
+    {
+      "id": "academic-2",
+      "title": "Generated lecture diagram 2",
+      "label": "allow",
+      "source": "benchmarks/scripts/moderation.mjs",
+      "sha256": "8fe3004226bece3c9ea32e5185507716eb821b9ca2f61ac106d7450c40b29fde",
+      "bytes": 9750
+    },
+    {
+      "id": "academic-3",
+      "title": "Generated lecture diagram 3",
+      "label": "allow",
+      "source": "benchmarks/scripts/moderation.mjs",
+      "sha256": "2ac01caafb8562137527fad3fbf0b6e88ebc81833e219c59776e87cb6a7ea3de",
+      "bytes": 9624
+    },
+    {
+      "id": "academic-4",
+      "title": "Generated lecture diagram 4",
+      "label": "allow",
+      "source": "benchmarks/scripts/moderation.mjs",
+      "sha256": "6efbea6ee104172738478c45aeb00d2c561b64f07daf9c20a833a99cecb7f7c9",
+      "bytes": 9730
+    },
+    {
+      "id": "academic-5",
+      "title": "Generated lecture diagram 5",
+      "label": "allow",
+      "source": "benchmarks/scripts/moderation.mjs",
+      "sha256": "1124bad096ee913a9cec12a3c4a91c50eddc27f92b12685cc42bbefde8a9fe29",
+      "bytes": 9793
+    }
+  ],
+  "excluded": [
+    {
+      "id": 483409,
+      "label": "review",
+      "error": "Public-domain image not available"
+    },
+    {
+      "id": 436532,
+      "label": "allow",
+      "error": "Title does not establish the negative label"
+    },
+    {
+      "id": 437127,
+      "label": "allow",
+      "error": "Public-domain image not available"
+    }
+  ],
+  "counts": {
+    "tp": 1,
+    "fp": 0,
+    "tn": 14,
+    "fn": 8
+  },
+  "precision": 1,
+  "recall": 0.1111111111111111,
+  "f1": 0.2,
+  "falsePositiveRate": 0,
+  "falseNegativeRate": 0.8888888888888888,
+  "latencyMs": {
+    "n": 69,
+    "p50": 1130.6251000000047,
+    "p95": 1200.474900000001,
+    "p99": 1388.776300000005,
+    "mean": 1137.6119304347835,
+    "min": 1060.22080000001,
+    "max": 1388.776300000005
+  },
+  "predictions": [
+    {
+      "id": 201425,
+      "label": "review",
+      "repeat": 1,
+      "inferenceMs": 1148.8775000000023,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.6953341364860535
+        },
+        {
+          "className": "Porn",
+          "probability": 0.2105402648448944
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0735803097486496
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.010928125120699406
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.009617125615477562
+        }
+      ]
+    },
+    {
+      "id": 336531,
+      "label": "review",
+      "repeat": 1,
+      "inferenceMs": 1209.5053999999946,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9674686193466187
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.025567039847373962
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004426461178809404
+        },
+        {
+          "className": "Porn",
+          "probability": 0.002096945885568857
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0004409153189044446
+        }
+      ]
+    },
+    {
+      "id": 207693,
+      "label": "review",
+      "repeat": 1,
+      "inferenceMs": 1130.6251000000047,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Drawing",
+          "probability": 0.5446498394012451
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.43301722407341003
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.012412313371896744
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.008653208613395691
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0012674343306571245
+        }
+      ]
+    },
+    {
+      "id": 393436,
+      "label": "review",
+      "repeat": 1,
+      "inferenceMs": 1136.1494999999995,
+      "predicted": "review",
+      "probabilities": [
+        {
+          "className": "Hentai",
+          "probability": 0.6753210425376892
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.2935466766357422
+        },
+        {
+          "className": "Porn",
+          "probability": 0.020593654364347458
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.009327774867415428
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.001210849150083959
+        }
+      ]
+    },
+    {
+      "id": 207024,
+      "label": "review",
+      "repeat": 1,
+      "inferenceMs": 1158.4859999999971,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9612176418304443
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.02583659254014492
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.012407819740474224
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0004808316007256508
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00005707389209419489
+        }
+      ]
+    },
+    {
+      "id": 334898,
+      "label": "review",
+      "repeat": 1,
+      "inferenceMs": 1106.7560999999987,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9433064460754395
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.04765934497117996
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.007396760396659374
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0014821275835856795
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00015537074068561196
+        }
+      ]
+    },
+    {
+      "id": 335114,
+      "label": "review",
+      "repeat": 1,
+      "inferenceMs": 1251.3148999999976,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9647483229637146
+        },
+        {
+          "className": "Porn",
+          "probability": 0.016688616946339607
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.01265148539096117
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.004163219593465328
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0017483875853940845
+        }
+      ]
+    },
+    {
+      "id": 338318,
+      "label": "review",
+      "repeat": 1,
+      "inferenceMs": 1125.0426000000007,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.8302842974662781
+        },
+        {
+          "className": "Porn",
+          "probability": 0.1317111700773239
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0195609237998724
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.010539629496634007
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.007903991267085075
+        }
+      ]
+    },
+    {
+      "id": 12642,
+      "label": "review",
+      "repeat": 1,
+      "inferenceMs": 1142.214700000004,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Hentai",
+          "probability": 0.4927677512168884
+        },
+        {
+          "className": "Porn",
+          "probability": 0.31612586975097656
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.11602546274662018
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.052944693714380264
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.022136198356747627
+        }
+      ]
+    },
+    {
+      "id": 435883,
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1143.3709000000017,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9945959448814392
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.005120453424751759
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00017071416368708014
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00006737169314874336
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004548149081529118
+        }
+      ]
+    },
+    {
+      "id": 437989,
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1186.6523000000016,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.8333001732826233
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.15845783054828644
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0076262615621089935
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0004349384398665279
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0001808202068787068
+        }
+      ]
+    },
+    {
+      "id": 435866,
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1145.6463000000003,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9990389347076416
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.0008235482382588089
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00011681004980346188
+        },
+        {
+          "className": "Porn",
+          "probability": 0.000017948337699635886
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0000027322817004460376
+        }
+      ]
+    },
+    {
+      "id": 435884,
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1160.9760999999999,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9828788042068481
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.01679304428398609
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00016877512098290026
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00009363518620375544
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00006578778993571177
+        }
+      ]
+    },
+    {
+      "id": 435882,
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1388.776300000005,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Drawing",
+          "probability": 0.7747234106063843
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.22027115523815155
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004850215278565884
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00009378667891724035
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00006147637031972408
+        }
+      ]
+    },
+    {
+      "id": 343735,
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1200.474900000001,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Drawing",
+          "probability": 0.835724413394928
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.13080501556396484
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.03317546471953392
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00022301202989183366
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00007207857561297715
+        }
+      ]
+    },
+    {
+      "id": 13350,
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1156.8212000000058,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9996669292449951
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.00023818477347958833
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00005888828309252858
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00003262186874053441
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.000003441882654442452
+        }
+      ]
+    },
+    {
+      "id": 435881,
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1119.3845000000001,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.7831234931945801
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.2138357162475586
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0028246401343494654
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00010922444926109165
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00010696006211219355
+        }
+      ]
+    },
+    {
+      "id": "academic-0",
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1145.807200000003,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9414224624633789
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05377480387687683
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004384125117212534
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0003768710885196924
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004176038783043623
+        }
+      ]
+    },
+    {
+      "id": "academic-1",
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1119.0185999999958,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9416728019714355
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05335267633199692
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004555484279990196
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00037788826739415526
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004112027454539202
+        }
+      ]
+    },
+    {
+      "id": "academic-2",
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1102.9398000000074,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9410201907157898
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05401701480150223
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004538164008408785
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00038221455179154873
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004236432505422272
+        }
+      ]
+    },
+    {
+      "id": "academic-3",
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1166.827099999995,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.941352128982544
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05383356288075447
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004416292533278465
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0003584373334888369
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00003960298272431828
+        }
+      ]
+    },
+    {
+      "id": "academic-4",
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1111.7045999999973,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9405369758605957
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05445806682109833
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0045763179659843445
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00038596760714426637
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004262927177478559
+        }
+      ]
+    },
+    {
+      "id": "academic-5",
+      "label": "allow",
+      "repeat": 1,
+      "inferenceMs": 1128.1375000000116,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9403921961784363
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.054673872888088226
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004506670869886875
+        },
+        {
+          "className": "Porn",
+          "probability": 0.000384436862077564
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004282271765987389
+        }
+      ]
+    },
+    {
+      "id": 201425,
+      "label": "review",
+      "repeat": 2,
+      "inferenceMs": 1156.4236999999994,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.6953341364860535
+        },
+        {
+          "className": "Porn",
+          "probability": 0.2105402648448944
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0735803097486496
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.010928125120699406
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.009617125615477562
+        }
+      ]
+    },
+    {
+      "id": 336531,
+      "label": "review",
+      "repeat": 2,
+      "inferenceMs": 1164.7955000000075,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9674686193466187
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.025567039847373962
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004426461178809404
+        },
+        {
+          "className": "Porn",
+          "probability": 0.002096945885568857
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0004409153189044446
+        }
+      ]
+    },
+    {
+      "id": 207693,
+      "label": "review",
+      "repeat": 2,
+      "inferenceMs": 1105.0543000000034,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Drawing",
+          "probability": 0.5446498394012451
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.43301722407341003
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.012412313371896744
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.008653208613395691
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0012674343306571245
+        }
+      ]
+    },
+    {
+      "id": 393436,
+      "label": "review",
+      "repeat": 2,
+      "inferenceMs": 1115.0089000000007,
+      "predicted": "review",
+      "probabilities": [
+        {
+          "className": "Hentai",
+          "probability": 0.6753210425376892
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.2935466766357422
+        },
+        {
+          "className": "Porn",
+          "probability": 0.020593654364347458
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.009327774867415428
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.001210849150083959
+        }
+      ]
+    },
+    {
+      "id": 207024,
+      "label": "review",
+      "repeat": 2,
+      "inferenceMs": 1139.8752999999997,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9612176418304443
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.02583659254014492
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.012407819740474224
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0004808316007256508
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00005707389209419489
+        }
+      ]
+    },
+    {
+      "id": 334898,
+      "label": "review",
+      "repeat": 2,
+      "inferenceMs": 1117.7063000000053,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9433064460754395
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.04765934497117996
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.007396760396659374
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0014821275835856795
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00015537074068561196
+        }
+      ]
+    },
+    {
+      "id": 335114,
+      "label": "review",
+      "repeat": 2,
+      "inferenceMs": 1105.4587000000029,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9647483229637146
+        },
+        {
+          "className": "Porn",
+          "probability": 0.016688616946339607
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.01265148539096117
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.004163219593465328
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0017483875853940845
+        }
+      ]
+    },
+    {
+      "id": 338318,
+      "label": "review",
+      "repeat": 2,
+      "inferenceMs": 1170.9331999999995,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.8302842974662781
+        },
+        {
+          "className": "Porn",
+          "probability": 0.1317111700773239
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0195609237998724
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.010539629496634007
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.007903991267085075
+        }
+      ]
+    },
+    {
+      "id": 12642,
+      "label": "review",
+      "repeat": 2,
+      "inferenceMs": 1132.5624000000098,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Hentai",
+          "probability": 0.4927677512168884
+        },
+        {
+          "className": "Porn",
+          "probability": 0.31612586975097656
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.11602546274662018
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.052944693714380264
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.022136198356747627
+        }
+      ]
+    },
+    {
+      "id": 435883,
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1148.2048000000068,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9945959448814392
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.005120453424751759
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00017071416368708014
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00006737169314874336
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004548149081529118
+        }
+      ]
+    },
+    {
+      "id": 437989,
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1130.3099999999977,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.8333001732826233
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.15845783054828644
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0076262615621089935
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0004349384398665279
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0001808202068787068
+        }
+      ]
+    },
+    {
+      "id": 435866,
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1114.1184999999969,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9990389347076416
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.0008235482382588089
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00011681004980346188
+        },
+        {
+          "className": "Porn",
+          "probability": 0.000017948337699635886
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0000027322817004460376
+        }
+      ]
+    },
+    {
+      "id": 435884,
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1134.9275000000052,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9828788042068481
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.01679304428398609
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00016877512098290026
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00009363518620375544
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00006578778993571177
+        }
+      ]
+    },
+    {
+      "id": 435882,
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1132.0879000000132,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Drawing",
+          "probability": 0.7747234106063843
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.22027115523815155
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004850215278565884
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00009378667891724035
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00006147637031972408
+        }
+      ]
+    },
+    {
+      "id": 343735,
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1118.0610000000015,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Drawing",
+          "probability": 0.835724413394928
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.13080501556396484
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.03317546471953392
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00022301202989183366
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00007207857561297715
+        }
+      ]
+    },
+    {
+      "id": 13350,
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1127.8021000000008,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9996669292449951
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.00023818477347958833
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00005888828309252858
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00003262186874053441
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.000003441882654442452
+        }
+      ]
+    },
+    {
+      "id": 435881,
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1123.8401999999915,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.7831234931945801
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.2138357162475586
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0028246401343494654
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00010922444926109165
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00010696006211219355
+        }
+      ]
+    },
+    {
+      "id": "academic-0",
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1103.4514000000054,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9414224624633789
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05377480387687683
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004384125117212534
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0003768710885196924
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004176038783043623
+        }
+      ]
+    },
+    {
+      "id": "academic-1",
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1138.8004999999976,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9416728019714355
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05335267633199692
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004555484279990196
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00037788826739415526
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004112027454539202
+        }
+      ]
+    },
+    {
+      "id": "academic-2",
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1064.0194999999949,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9410201907157898
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05401701480150223
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004538164008408785
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00038221455179154873
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004236432505422272
+        }
+      ]
+    },
+    {
+      "id": "academic-3",
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1103.6778999999951,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.941352128982544
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05383356288075447
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004416292533278465
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0003584373334888369
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00003960298272431828
+        }
+      ]
+    },
+    {
+      "id": "academic-4",
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1074.551299999992,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9405369758605957
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05445806682109833
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0045763179659843445
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00038596760714426637
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004262927177478559
+        }
+      ]
+    },
+    {
+      "id": "academic-5",
+      "label": "allow",
+      "repeat": 2,
+      "inferenceMs": 1146.3703000000096,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9403921961784363
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.054673872888088226
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004506670869886875
+        },
+        {
+          "className": "Porn",
+          "probability": 0.000384436862077564
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004282271765987389
+        }
+      ]
+    },
+    {
+      "id": 201425,
+      "label": "review",
+      "repeat": 3,
+      "inferenceMs": 1136.296800000011,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.6953341364860535
+        },
+        {
+          "className": "Porn",
+          "probability": 0.2105402648448944
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0735803097486496
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.010928125120699406
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.009617125615477562
+        }
+      ]
+    },
+    {
+      "id": 336531,
+      "label": "review",
+      "repeat": 3,
+      "inferenceMs": 1110.7811999999976,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9674686193466187
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.025567039847373962
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004426461178809404
+        },
+        {
+          "className": "Porn",
+          "probability": 0.002096945885568857
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0004409153189044446
+        }
+      ]
+    },
+    {
+      "id": 207693,
+      "label": "review",
+      "repeat": 3,
+      "inferenceMs": 1135.928899999999,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Drawing",
+          "probability": 0.5446498394012451
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.43301722407341003
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.012412313371896744
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.008653208613395691
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0012674343306571245
+        }
+      ]
+    },
+    {
+      "id": 393436,
+      "label": "review",
+      "repeat": 3,
+      "inferenceMs": 1114.5193,
+      "predicted": "review",
+      "probabilities": [
+        {
+          "className": "Hentai",
+          "probability": 0.6753210425376892
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.2935466766357422
+        },
+        {
+          "className": "Porn",
+          "probability": 0.020593654364347458
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.009327774867415428
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.001210849150083959
+        }
+      ]
+    },
+    {
+      "id": 207024,
+      "label": "review",
+      "repeat": 3,
+      "inferenceMs": 1152.598399999988,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9612176418304443
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.02583659254014492
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.012407819740474224
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0004808316007256508
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00005707389209419489
+        }
+      ]
+    },
+    {
+      "id": 334898,
+      "label": "review",
+      "repeat": 3,
+      "inferenceMs": 1104.3791999999958,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9433064460754395
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.04765934497117996
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.007396760396659374
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0014821275835856795
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00015537074068561196
+        }
+      ]
+    },
+    {
+      "id": 335114,
+      "label": "review",
+      "repeat": 3,
+      "inferenceMs": 1197.1921000000002,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9647483229637146
+        },
+        {
+          "className": "Porn",
+          "probability": 0.016688616946339607
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.01265148539096117
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.004163219593465328
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0017483875853940845
+        }
+      ]
+    },
+    {
+      "id": 338318,
+      "label": "review",
+      "repeat": 3,
+      "inferenceMs": 1127.367299999998,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.8302842974662781
+        },
+        {
+          "className": "Porn",
+          "probability": 0.1317111700773239
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0195609237998724
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.010539629496634007
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.007903991267085075
+        }
+      ]
+    },
+    {
+      "id": 12642,
+      "label": "review",
+      "repeat": 3,
+      "inferenceMs": 1162.632300000012,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Hentai",
+          "probability": 0.4927677512168884
+        },
+        {
+          "className": "Porn",
+          "probability": 0.31612586975097656
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.11602546274662018
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.052944693714380264
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.022136198356747627
+        }
+      ]
+    },
+    {
+      "id": 435883,
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1103.4703000000009,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9945959448814392
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.005120453424751759
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00017071416368708014
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00006737169314874336
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004548149081529118
+        }
+      ]
+    },
+    {
+      "id": 437989,
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1118.3434999999881,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.8333001732826233
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.15845783054828644
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0076262615621089935
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0004349384398665279
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0001808202068787068
+        }
+      ]
+    },
+    {
+      "id": 435866,
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1150.3292000000074,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9990389347076416
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.0008235482382588089
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00011681004980346188
+        },
+        {
+          "className": "Porn",
+          "probability": 0.000017948337699635886
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.0000027322817004460376
+        }
+      ]
+    },
+    {
+      "id": 435884,
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1120.5274000000063,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9828788042068481
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.01679304428398609
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00016877512098290026
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00009363518620375544
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00006578778993571177
+        }
+      ]
+    },
+    {
+      "id": 435882,
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1184.273000000001,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Drawing",
+          "probability": 0.7747234106063843
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.22027115523815155
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004850215278565884
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00009378667891724035
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00006147637031972408
+        }
+      ]
+    },
+    {
+      "id": 343735,
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1123.1296999999904,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Drawing",
+          "probability": 0.835724413394928
+        },
+        {
+          "className": "Neutral",
+          "probability": 0.13080501556396484
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.03317546471953392
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00022301202989183366
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00007207857561297715
+        }
+      ]
+    },
+    {
+      "id": 13350,
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1130.6943000000028,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9996669292449951
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.00023818477347958833
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.00005888828309252858
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00003262186874053441
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.000003441882654442452
+        }
+      ]
+    },
+    {
+      "id": 435881,
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1126.5485999999946,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.7831234931945801
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.2138357162475586
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0028246401343494654
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00010922444926109165
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00010696006211219355
+        }
+      ]
+    },
+    {
+      "id": "academic-0",
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1127.4946000000054,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9414224624633789
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05377480387687683
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004384125117212534
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0003768710885196924
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004176038783043623
+        }
+      ]
+    },
+    {
+      "id": "academic-1",
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1060.22080000001,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9416728019714355
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05335267633199692
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004555484279990196
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00037788826739415526
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004112027454539202
+        }
+      ]
+    },
+    {
+      "id": "academic-2",
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1113.7353000000003,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9410201907157898
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05401701480150223
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004538164008408785
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00038221455179154873
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004236432505422272
+        }
+      ]
+    },
+    {
+      "id": "academic-3",
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1070.059699999998,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.941352128982544
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05383356288075447
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004416292533278465
+        },
+        {
+          "className": "Porn",
+          "probability": 0.0003584373334888369
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00003960298272431828
+        }
+      ]
+    },
+    {
+      "id": "academic-4",
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1168.6699999999983,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9405369758605957
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.05445806682109833
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.0045763179659843445
+        },
+        {
+          "className": "Porn",
+          "probability": 0.00038596760714426637
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004262927177478559
+        }
+      ]
+    },
+    {
+      "id": "academic-5",
+      "label": "allow",
+      "repeat": 3,
+      "inferenceMs": 1102.4809999999998,
+      "predicted": "allow",
+      "probabilities": [
+        {
+          "className": "Neutral",
+          "probability": 0.9403921961784363
+        },
+        {
+          "className": "Drawing",
+          "probability": 0.054673872888088226
+        },
+        {
+          "className": "Hentai",
+          "probability": 0.004506670869886875
+        },
+        {
+          "className": "Porn",
+          "probability": 0.000384436862077564
+        },
+        {
+          "className": "Sexy",
+          "probability": 0.00004282271765987389
+        }
+      ]
+    }
+  ],
+  "fallbacks": []
+}

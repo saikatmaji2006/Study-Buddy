@@ -1,0 +1,91 @@
+{
+  "reliability": [
+    {
+      "test": "Concurrent distinct users giving Thanks",
+      "repeat": 1,
+      "expected": 5,
+      "actualCount": 5,
+      "actualArray": 5,
+      "actualRelations": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "passed": true
+    },
+    {
+      "test": "Concurrent distinct users giving Thanks",
+      "repeat": 2,
+      "expected": 5,
+      "actualCount": 5,
+      "actualArray": 5,
+      "actualRelations": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "passed": true
+    },
+    {
+      "test": "Concurrent distinct users giving Thanks",
+      "repeat": 3,
+      "expected": 5,
+      "actualCount": 5,
+      "actualArray": 5,
+      "actualRelations": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "passed": true
+    },
+    {
+      "test": "Terminal missing-input worker failure",
+      "passed": true,
+      "attempts": 3,
+      "visible": false
+    },
+    {
+      "test": "Concurrent upload request idempotency",
+      "statuses": [
+        201,
+        200
+      ],
+      "samePost": true,
+      "conflictStatus": 409,
+      "persistedRows": 1,
+      "passed": true
+    },
+    {
+      "test": "Durable upload dispatch recovery and duplicate dispatch",
+      "httpStatus": 201,
+      "files": 2,
+      "stagingRemoved": true,
+      "malwareScanned": true,
+      "passed": true
+    },
+    {
+      "test": "Concurrent admin suspension and persistent audit",
+      "statuses": [
+        403,
+        200
+      ],
+      "activeAdmins": 1,
+      "auditRecords": 1,
+      "passed": true
+    }
+  ],
+  "actualCloudinary": [],
+  "cleanup": [],
+  "errors": [],
+  "externalStatus": "Skipped: set BENCH_REAL_CLOUDINARY=1 for low-volume provider comparison"
+}

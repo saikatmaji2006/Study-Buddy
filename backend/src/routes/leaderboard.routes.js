@@ -1,5 +1,6 @@
 import express from 'express';
 import { authenticate } from '../middleware/auth.js';
+import { validatePagination } from '../middleware/validate.js';
 import { getLeaderboard } from '../services/leaderboard.service.js';
 
 const router = express.Router();
@@ -8,7 +9,7 @@ const router = express.Router();
  * GET /api/leaderboard
  * Get top contributors.
  */
-router.get('/', authenticate, async (req, res) => {
+router.get('/', authenticate, validatePagination, async (req, res) => {
   try {
     const limit = parseInt(req.query.limit) || 50;
     const entries = await getLeaderboard(limit);

@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "test": "Both production-mode API replicas ready",
+      "passed": true
+    },
+    {
+      "test": "Distributed rate limit across replicas",
+      "allowed": 200,
+      "blocked": 1,
+      "passed": true
+    },
+    {
+      "test": "Redis outage readiness and fail-closed limiter",
+      "status": 503,
+      "passed": true
+    },
+    {
+      "test": "Redis reconnect restores API",
+      "status": 429,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

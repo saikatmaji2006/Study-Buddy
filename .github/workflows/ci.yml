@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            frontend/package-lock.json
+            benchmarks/package-lock.json
+      - name: Install locked application and test dependencies
+        run: |
+          npm ci
+          npm ci --prefix backend
+          npm ci --prefix frontend
+          npm ci --prefix benchmarks
+      - name: Backend tests
+        run: npm test --prefix backend
+      - name: Frontend production build
+        run: npm run build --prefix frontend
+      - name: Audit application dependencies
+        run: |
+          npm audit --audit-level=high
+          npm audit --prefix backend --audit-level=high
+          npm audit --prefix frontend --audit-level=high
+      - name: Start isolated MongoDB and Redis
+        run: docker compose -f benchmarks/compose.yml up -d --wait
+      - name: API integration tests
+        id: api_tests
+        env:
+          BENCH_PROFILE: academic
+        run: node benchmarks/scripts/run.mjs
+      - name: First administrator bootstrap test
+        run: node benchmarks/scripts/bootstrap-admin-test.mjs
+      - name: Save API test evidence
+        if: always() && steps.api_tests.outcome != 'skipped'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: academic-api-test-results
+          path: |
+            benchmarks/academic-policy-results.json
+            benchmarks/bootstrap-admin-results.json
+          retention-days: 14
+      - name: Stop isolated services
+        if: always()
+        run: docker compose -f benchmarks/compose.yml down

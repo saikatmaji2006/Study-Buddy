@@ -1,0 +1,82 @@
+services:
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY:?Firebase web API key required}
+        VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN:?Firebase auth domain required}
+        VITE_FIREBASE_PROJECT_ID: ${VITE_FIREBASE_PROJECT_ID:?Firebase project required}
+        VITE_FIREBASE_STORAGE_BUCKET: ${VITE_FIREBASE_STORAGE_BUCKET:-}
+        VITE_FIREBASE_MESSAGING_SENDER_ID: ${VITE_FIREBASE_MESSAGING_SENDER_ID:-}
+        VITE_FIREBASE_APP_ID: ${VITE_FIREBASE_APP_ID:?Firebase app ID required}
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set the public domain}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
+
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      FRONTEND_URL: https://${APP_DOMAIN:?Set the public domain}
+      TRUST_PROXY_HOPS: '1'
+      UPLOAD_TMP_DIR: /app/tmp
+      RUN_UPLOAD_WORKER: 'false'
+      RUN_LEADERBOARD_CRON: 'false'
+    expose:
+      - '5000'
+    volumes:
+      - upload-data:/app/tmp
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 40s
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:5000/api/ready').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  clamav:
+    image: clamav/clamav:stable@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
+    volumes:
+      - clamav-data:/var/lib/clamav
+    restart: unless-stopped
+
+  worker:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      NODE_ENV: production
+      UPLOAD_TMP_DIR: /app/tmp
+      RUN_LEADERBOARD_CRON: 'true'
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: 3310
+    command: ['node', 'src/workers/worker.js']
+    depends_on:
+      clamav:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    volumes:
+      - upload-data:/app/tmp
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 2m
+
+volumes:
+  clamav-data:
+  upload-data:
+  caddy-data:
+  caddy-config:

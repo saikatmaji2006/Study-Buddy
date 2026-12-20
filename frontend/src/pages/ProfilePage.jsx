@@ -4,6 +4,7 @@ import api from '../api/axios';
 import PostCard from '../components/feed/PostCard';
 import { IoSettingsOutline, IoLogOutOutline, IoDocumentTextOutline } from 'react-icons/io5';
 import toast from 'react-hot-toast';
+import AcademicFields from '../components/forms/AcademicFields';
 
 const ProfilePage = () => {
     const { dbUser, token, logout, updateProfile } = useAuth();
@@ -87,7 +88,7 @@ const ProfilePage = () => {
                         </>
                     ) : (
                         <>
-                            <button className="btn btn-outline btn-sm" onClick={() => { setEditing(true); setEditData({ name: dbUser.name, section: dbUser.section, course: dbUser.course, semester: dbUser.semester }); }}>
+                            <button className="btn btn-outline btn-sm" onClick={() => { setEditing(true); setEditData({ name: dbUser.name, course: dbUser.course, semester: dbUser.semester }); }}>
                                 <IoSettingsOutline /> Edit profile
                             </button>
                             <button className="btn btn-outline btn-sm" onClick={handleLogout} style={{ color: 'var(--accent-danger)' }}>
@@ -101,14 +102,13 @@ const ProfilePage = () => {
                     <div style={{ marginBottom: 16 }}>
                         <input type="text" className="form-input" placeholder="Name" value={editData.name || ''} onChange={(e) => setEditData((p) => ({ ...p, name: e.target.value }))} style={{ marginBottom: 8 }} />
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                            <input type="text" className="form-input" placeholder="Section" value={editData.section || ''} onChange={(e) => setEditData((p) => ({ ...p, section: e.target.value }))} />
-                            <input type="text" className="form-input" placeholder="Course" value={editData.course || ''} onChange={(e) => setEditData((p) => ({ ...p, course: e.target.value }))} />
+                            <AcademicFields prefix="profile" course={editData.course} semester={editData.semester} onChange={event => setEditData(previous => ({ ...previous, [event.target.name]: event.target.value }))} />
                         </div>
                     </div>
                 ) : (
                     <div style={{ marginTop: 8 }}>
                         <div style={{ fontSize: '1.25rem', fontWeight: 800 }}>{dbUser.name}</div>
-                        <div style={{ color: 'var(--text-secondary)', fontSize: '0.93rem' }}>@{dbUser.section}</div>
+                        <div style={{ color: 'var(--text-secondary)', fontSize: '0.93rem' }}>{dbUser.course} / Semester {dbUser.semester}</div>
                         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
                             {dbUser.course && <span className="badge badge-accent">{dbUser.course}</span>}
                             {dbUser.semester && <span className="badge">Sem {dbUser.semester}</span>}

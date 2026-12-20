@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "test": "Legacy synthetic asset publicly available before migration",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "test": "Protected and scanned metadata persisted",
+      "deliveryType": "authenticated",
+      "malwareScanned": true,
+      "passed": true
+    },
+    {
+      "test": "Migrated original and preview require authorization",
+      "signedOriginal": 200,
+      "signedPreview": 200,
+      "unsignedOriginal": 401,
+      "bytes": 201,
+      "passed": true
+    }
+  ],
+  "cleanup": [
+    {
+      "type": "upload",
+      "verifiedAbsent": true
+    },
+    {
+      "type": "authenticated",
+      "verifiedAbsent": true
+    },
+    {
+      "type": "upload",
+      "verifiedAbsent": true
+    },
+    {
+      "type": "authenticated",
+      "verifiedAbsent": true
+    }
+  ],
+  "errors": []
+}

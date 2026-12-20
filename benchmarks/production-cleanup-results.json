@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "test": "Old unreferenced upload removed",
+      "removed": 1,
+      "passed": true
+    },
+    {
+      "test": "Referenced staged upload preserved",
+      "passed": true
+    },
+    {
+      "test": "Recent unreferenced upload preserved",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

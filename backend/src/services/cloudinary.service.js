@@ -10,7 +10,8 @@ import path from 'path';
  */
 export const uploadOriginal = async (filePath, publicId, mimetype = '') => {
   const cloudName = process.env.CLOUD_NAME;
-  if (!cloudName || cloudName === 'your_cloud_name') {
+  if (!cloudName || cloudName === 'your_cloud_name' || !process.env.CLOUD_KEY || !process.env.CLOUD_SECRET) {
+    if (process.env.NODE_ENV === 'production') throw new Error('Cloudinary is unavailable');
     return {
       publicId: `mock-cloudinary-orig-${Date.now()}`,
       downloadUrl: `https://via.placeholder.com/800x600?text=${encodeURIComponent(publicId)}`,
@@ -24,6 +25,8 @@ export const uploadOriginal = async (filePath, publicId, mimetype = '') => {
       {
         // Upload both images and PDFs as 'image' so PDFs display inline in the browser
         resource_type: 'image',
+        type: 'authenticated',
+        overwrite: true,
         public_id: publicId,
         folder: 'notesshare/originals',
       },
@@ -33,11 +36,15 @@ export const uploadOriginal = async (filePath, publicId, mimetype = '') => {
           publicId: result.public_id,
           downloadUrl: result.secure_url,
           resourceType: result.resource_type,
+          deliveryType: result.type,
+          format: result.format,
         });
       }
     );
 
-    fs.createReadStream(filePath).pipe(uploadStream);
+    const input = fs.createReadStream(filePath);
+    input.once('error', reject);
+    input.pipe(uploadStream);
   });
 };
 
@@ -54,7 +61,8 @@ export const uploadOriginal = async (filePath, publicId, mimetype = '') => {
  */
 export const uploadPreview = async (filePath, publicId, mimetype = '') => {
   const cloudName = process.env.CLOUD_NAME;
-  if (!cloudName || cloudName === 'your_cloud_name') {
+  if (!cloudName || cloudName === 'your_cloud_name' || !process.env.CLOUD_KEY || !process.env.CLOUD_SECRET) {
+    if (process.env.NODE_ENV === 'production') throw new Error('Cloudinary is unavailable');
     return {
       publicId: `mock-cloudinary-${Date.now()}`,
       previewUrl: `https://via.placeholder.com/800x600?text=${encodeURIComponent(publicId)}`,
@@ -67,30 +75,29 @@ export const uploadPreview = async (filePath, publicId, mimetype = '') => {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
         resource_type: 'image',
+        type: 'authenticated',
+        overwrite: true,
         public_id: publicId,
         folder: 'notesshare/previews',
         // Convert PDFs to JPG at upload time (automatically takes 1st page)
-        format: isPDF ? 'jpg' : undefined,
+        format: 'jpg',
+        transformation: [{ width: 800, crop: 'limit', page: 1 }],
       },
       (error, result) => {
         if (error) return reject(error);
 
-        // Build the preview URL with dimension transformations
-        const previewUrl = cloudinary.url(result.public_id, {
-          width: 800,
-          crop: 'limit',
-          quality: 'auto',
-          secure: true,
-        });
-
         resolve({
           publicId: result.public_id,
-          previewUrl,
+          previewUrl: result.secure_url,
+          deliveryType: result.type,
+          format: result.format,
         });
       }
     );
 
-    fs.createReadStream(filePath).pipe(uploadStream);
+    const input = fs.createReadStream(filePath);
+    input.once('error', reject);
+    input.pipe(uploadStream);
   });
 };
 
@@ -99,7 +106,8 @@ export const uploadPreview = async (filePath, publicId, mimetype = '') => {
  */
 export const uploadPreviewBuffer = async (buffer, publicId) => {
   const cloudName = process.env.CLOUD_NAME;
-  if (!cloudName || cloudName === 'your_cloud_name') {
+  if (!cloudName || cloudName === 'your_cloud_name' || !process.env.CLOUD_KEY || !process.env.CLOUD_SECRET) {
+    if (process.env.NODE_ENV === 'production') throw new Error('Cloudinary is unavailable');
     return {
       publicId: `mock-cloudinary-${Date.now()}`,
       previewUrl: `https://via.placeholder.com/800x600?text=preview`,
@@ -110,6 +118,8 @@ export const uploadPreviewBuffer = async (buffer, publicId) => {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
         resource_type: 'image',
+        type: 'authenticated',
+        overwrite: true,
         public_id: publicId,
         folder: 'notesshare/previews',
       },
@@ -129,31 +139,34 @@ export const uploadPreviewBuffer = async (buffer, publicId) => {
 /**
  * Delete a preview from Cloudinary.
  */
-export const deletePreview = async (publicId) => {
+export const deletePreview = async (publicId, deliveryType = 'upload') => {
   if (!publicId || publicId.startsWith('mock-cloudinary-')) return;
 
   try {
-    await cloudinary.uploader.destroy(publicId);
+    await cloudinary.uploader.destroy(publicId, { type: deliveryType, invalidate: true });
   } catch (error) {
     console.error(`Cloudinary delete error for ${publicId}:`, error.message);
+    throw error;
   }
 };
 
 /**
  * Delete an original file from Cloudinary.
  */
-export const deleteOriginal = async (publicId, mimetype = '') => {
+export const deleteOriginal = async (publicId, deliveryType = 'upload') => {
   if (!publicId || publicId.startsWith('mock-cloudinary-')) return;
 
-  const isPDF = mimetype === 'application/pdf' || publicId.toLowerCase().endsWith('.pdf');
 
   try {
     // Both PDFs and images are now uploaded as 'image'
     await cloudinary.uploader.destroy(publicId, {
       resource_type: 'image',
+      type: deliveryType,
+      invalidate: true,
     });
   } catch (error) {
     console.error(`Cloudinary original delete error for ${publicId}:`, error.message);
+    throw error;
   }
 };
 
@@ -163,7 +176,7 @@ export const deleteOriginal = async (publicId, mimetype = '') => {
 export const getPreviewUrl = (publicId, options = {}) => {
   const { width = 800, height = 600, crop = 'limit' } = options;
   const cloudName = process.env.CLOUD_NAME;
-  if (!cloudName || cloudName === 'your_cloud_name') {
+  if (!cloudName || cloudName === 'your_cloud_name' || !process.env.CLOUD_KEY || !process.env.CLOUD_SECRET) {
     return `https://via.placeholder.com/${width}x${height}?text=preview`;
   }
   return cloudinary.url(publicId, {
@@ -193,4 +206,40 @@ export default {
   deleteOriginal,
   getPreviewUrl,
   getDownloadUrl,
+};
+
+export const signPostMedia = post => {
+  if (!post?.files) return post;
+  const data = typeof post.toObject === 'function' ? post.toObject() : post;
+  const expires_at = Math.floor(Date.now() / 1000) + 900;
+  const signed = (id, format) => id && format ? cloudinary.utils.private_download_url(id, format, {
+    resource_type: 'image', type: 'authenticated', expires_at, attachment: false,
+  }) : '';
+  return { ...data, files: data.files.map(file => {
+    if ((data.status && data.status !== 'ready') || (process.env.NODE_ENV === 'production' && (file.deliveryType !== 'authenticated' || !file.malwareScannedAt))) {
+      const { cloudinaryOriginalId, cloudinaryPublicId, ...metadata } = file;
+      return { ...metadata, downloadUrl: '', previewUrl: '' };
+    }
+    if (file.deliveryType !== 'authenticated') return file;
+    const { cloudinaryOriginalId, cloudinaryPublicId, ...metadata } = file;
+    return { ...metadata,
+      downloadUrl: signed(cloudinaryOriginalId, file.originalFormat),
+      previewUrl: signed(cloudinaryPublicId, file.previewFormat),
+    };
+  }) };
+
+};
+
+export const serializePostMedia = (req, res, next) => {
+  const json = res.json.bind(res);
+  res.json = body => {
+    if (body?.post || Array.isArray(body?.posts)) {
+      res.set('Cache-Control', 'private, no-store');
+      body = { ...body };
+      if (body.post) body.post = signPostMedia(body.post);
+      if (body.posts) body.posts = body.posts.map(signPostMedia);
+    }
+    return json(body);
+  };
+  next();
 };

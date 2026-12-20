@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import {
-    onAuthStateChanged,
+    onIdTokenChanged,
     signInWithPopup,
     signOut,
 } from 'firebase/auth';
@@ -20,33 +20,61 @@ export const AuthProvider = ({ children }) => {
     const [dbUser, setDbUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [token, setToken] = useState(null);
+    const [accountError, setAccountError] = useState('');
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-            if (firebaseUser) {
-                setUser(firebaseUser);
-                const idToken = await firebaseUser.getIdToken();
-                setToken(idToken);
-
-                // Fetch DB user profile
-                try {
-                    const res = await api.get('/auth/me', {
-                        headers: { Authorization: `Bearer ${idToken}` },
-                    });
-                    setDbUser(res.data.user);
-                } catch (err) {
-                    // User might not be registered yet
-                    setDbUser(null);
-                }
-            } else {
+        let request = 0;
+        const unsubscribe = onIdTokenChanged(auth, async (firebaseUser) => {
+            const currentRequest = ++request;
+            if (!firebaseUser) {
+                setAccountError('');
                 setUser(null);
                 setDbUser(null);
                 setToken(null);
+                setLoading(false);
+                return;
             }
-            setLoading(false);
+
+            try {
+                const idToken = await firebaseUser.getIdToken();
+                const res = await api.get('/auth/me', {
+                    headers: { Authorization: `Bearer ${idToken}` },
+                });
+                if (currentRequest !== request) return;
+                setAccountError('');
+                setToken(idToken);
+                setDbUser(res.data.user);
+                setUser(firebaseUser);
+            } catch (error) {
+                if (currentRequest !== request) return;
+                if (error.data?.code === 'ACCOUNT_REMOVED') {
+                    setAccountError('This StudyBuddy account was removed.');
+                }
+                setUser(null);
+                setDbUser(null);
+                setToken(null);
+                console.error('Could not load your profile:', error.message);
+            } finally {
+                if (currentRequest === request) setLoading(false);
+            }
         });
 
-        return () => unsubscribe();
+        return () => {
+            request++;
+            unsubscribe();
+        };
+    }, []);
+
+    useEffect(() => {
+        const interceptor = api.interceptors.response.use(response => response, error => {
+            if (error.data?.code === 'ACCOUNT_SUSPENDED') {
+                setDbUser(previous => previous ? { ...previous, status: 'banned' } : previous);
+            } else if (error.data?.code === 'ACCOUNT_REMOVED') {
+                setAccountError('This StudyBuddy account was removed.');
+            }
+            return Promise.reject(error);
+        });
+        return () => api.interceptors.response.eject(interceptor);
     }, []);
 
     const loginWithGoogle = async () => {
@@ -61,6 +89,7 @@ export const AuthProvider = ({ children }) => {
 
     const logout = async () => {
         await signOut(auth);
+        setAccountError('');
         setUser(null);
         setDbUser(null);
         setToken(null);
@@ -84,6 +113,21 @@ export const AuthProvider = ({ children }) => {
         return res.data.user;
     };
 
+    const updateBookmark = async (postId, saved) => {
+        const headers = { Authorization: `Bearer ${token}` };
+        const response = saved
+            ? await api.put(`/posts/${postId}/bookmark`, {}, { headers })
+            : await api.delete(`/posts/${postId}/bookmark`, { headers });
+        setDbUser((previous) => {
+            if (!previous) return previous;
+            const bookmarks = new Set(previous.bookmarks || []);
+            if (response.data.bookmarked) bookmarks.add(postId);
+            else bookmarks.delete(postId);
+            return { ...previous, bookmarks: [...bookmarks] };
+        });
+        return response.data.bookmarked;
+    };
+
     const refreshToken = async () => {
         if (user) {
             const newToken = await user.getIdToken(true);
@@ -98,15 +142,17 @@ export const AuthProvider = ({ children }) => {
         dbUser,
         token,
         loading,
+        accountError,
         loginWithGoogle,
         logout,
         register,
         updateProfile,
         refreshToken,
+        updateBookmark,
         isAuthenticated: !!user,
-        isRegistered: !!dbUser && !!dbUser.section,
+        isRegistered: Boolean(dbUser?.name && dbUser?.course && dbUser?.semester),
         isVerified: dbUser?.status === 'verified',
-        isAdmin: dbUser?.role === 'admin',
+        isAdmin: dbUser?.role === 'admin' && dbUser?.status !== 'banned',
     };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

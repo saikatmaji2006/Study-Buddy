@@ -1,0 +1,827 @@
+{
+  "startedAt": "2026-12-18T17:52:58.834Z",
+  "options": {
+    "datasets": [
+      [
+        100000,
+        5000
+      ]
+    ],
+    "repetitions": 3,
+    "seconds": 8,
+    "fixedVus": 16,
+    "capacityVus": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "hardware": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     ",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 16309932032
+  },
+  "versions": {
+    "node": "v24.12.0",
+    "k6": "k6.exe v0.54.0 (commit/baba871c8a, go1.23.1, windows/amd64)",
+    "mongo": "7.0.48",
+    "redis": "7.4.12",
+    "packages": {
+      "express": "4.22.3",
+      "mongoose": "9.13.6",
+      "ioredis": "5.11.1",
+      "bullmq": "5.81.6",
+      "firebase-admin": "see backend lockfile",
+      "cloudinary": "2.9.0",
+      "nsfwjs": "see backend lockfile",
+      "@tensorflow/tfjs": "4.22.0",
+      "sharp": "see backend lockfile",
+      "multer": "2.5.0",
+      "express-rate-limit": "see backend lockfile"
+    },
+    "mongoImage": "sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1",
+    "redisImage": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+  },
+  "datasets": [
+    {
+      "posts": 100000,
+      "users": 5000,
+      "visible": 90000,
+      "sections": 20,
+      "seedMs": 12034.026700000002
+    }
+  ],
+  "load": [],
+  "mongo": [],
+  "queue": [
+    {
+      "mode": "sync",
+      "repeat": 1,
+      "external": "local storage adapter",
+      "malwareScanner": "configured ClamAV",
+      "jobs": 6,
+      "successfulJobs": 6,
+      "successfulFiles": 6,
+      "ackMs": {
+        "n": 6,
+        "p50": 3074.9982999999993,
+        "p95": 3084.0808000000034,
+        "p99": 3084.0808000000034,
+        "mean": 3039.4420999999998,
+        "min": 2956.9951,
+        "max": 3084.0808000000034
+      },
+      "waitMs": {
+        "n": 6,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "executionMs": {
+        "n": 6,
+        "p50": 2974,
+        "p95": 3034,
+        "p99": 3034,
+        "mean": 2977,
+        "min": 2915,
+        "max": 3034
+      },
+      "endToEndMs": {
+        "n": 6,
+        "p50": 3073,
+        "p95": 3081,
+        "p99": 3081,
+        "mean": 3036.3333333333335,
+        "min": 2955,
+        "max": 3081
+      },
+      "wallMs": 9152.5566,
+      "jobsPerMinute": 39.33327219194689,
+      "samples": [
+        {
+          "id": "6b25731af36447a22e7f7098",
+          "ackMs": 3084.0808000000034,
+          "launched": 1797616410531,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2986,
+          "finishedOn": 1797616413612,
+          "attemptsMade": 1,
+          "endToEndMs": 3081
+        },
+        {
+          "id": "6b25731af36447a22e7f709a",
+          "ackMs": 3080.430400000001,
+          "launched": 1797616410533,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2974,
+          "finishedOn": 1797616413606,
+          "attemptsMade": 1,
+          "endToEndMs": 3073
+        },
+        {
+          "id": "6b25731df36447a22e7f70a6",
+          "ackMs": 2956.9951,
+          "launched": 1797616413625,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2915,
+          "finishedOn": 1797616416580,
+          "attemptsMade": 1,
+          "endToEndMs": 2955
+        },
+        {
+          "id": "6b25731df36447a22e7f70a4",
+          "ackMs": 2962.423299999995,
+          "launched": 1797616413625,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2923,
+          "finishedOn": 1797616416585,
+          "attemptsMade": 1,
+          "endToEndMs": 2960
+        },
+        {
+          "id": "6b257320f36447a22e7f70b0",
+          "ackMs": 3077.724699999999,
+          "launched": 1797616416596,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 3034,
+          "finishedOn": 1797616419672,
+          "attemptsMade": 1,
+          "endToEndMs": 3076
+        },
+        {
+          "id": "6b257320f36447a22e7f70b2",
+          "ackMs": 3074.9982999999993,
+          "launched": 1797616416597,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 3030,
+          "finishedOn": 1797616419670,
+          "attemptsMade": 1,
+          "endToEndMs": 3073
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "repeat": 1,
+      "external": "local storage adapter",
+      "malwareScanner": "configured ClamAV",
+      "jobs": 6,
+      "successfulJobs": 6,
+      "successfulFiles": 6,
+      "ackMs": {
+        "n": 6,
+        "p50": 50.15720000000147,
+        "p95": 52.58100000000559,
+        "p99": 52.58100000000559,
+        "mean": 46.73355000000205,
+        "min": 36.689800000000105,
+        "max": 52.58100000000559
+      },
+      "waitMs": {
+        "n": 6,
+        "p50": 4,
+        "p95": 10,
+        "p99": 10,
+        "mean": 5.5,
+        "min": 2,
+        "max": 10
+      },
+      "executionMs": {
+        "n": 6,
+        "p50": 1907,
+        "p95": 2661,
+        "p99": 2661,
+        "mean": 2140,
+        "min": 1851,
+        "max": 2661
+      },
+      "endToEndMs": {
+        "n": 6,
+        "p50": 1959,
+        "p95": 2695,
+        "p99": 2695,
+        "mean": 2186.6666666666665,
+        "min": 1904,
+        "max": 2695
+      },
+      "wallMs": 6627.942999999999,
+      "jobsPerMinute": 54.31549426420837,
+      "samples": [
+        {
+          "id": "6b257323f36447a22e7f70bc",
+          "ackMs": 52.58100000000559,
+          "launched": 1797616419721,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 8,
+          "executionMs": 1854,
+          "finishedOn": 1797616421625,
+          "attemptsMade": 1,
+          "endToEndMs": 1904
+        },
+        {
+          "id": "6b257323f36447a22e7f70be",
+          "ackMs": 52.34970000000612,
+          "launched": 1797616419721,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 10,
+          "executionMs": 1851,
+          "finishedOn": 1797616421628,
+          "attemptsMade": 1,
+          "endToEndMs": 1907
+        },
+        {
+          "id": "6b257325f36447a22e7f70c8",
+          "ackMs": 38.1388999999981,
+          "launched": 1797616421637,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 4,
+          "executionMs": 2657,
+          "finishedOn": 1797616424332,
+          "attemptsMade": 1,
+          "endToEndMs": 2695
+        },
+        {
+          "id": "6b257325f36447a22e7f70ca",
+          "ackMs": 36.689800000000105,
+          "launched": 1797616421638,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 2,
+          "executionMs": 2661,
+          "finishedOn": 1797616424333,
+          "attemptsMade": 1,
+          "endToEndMs": 2695
+        },
+        {
+          "id": "6b257328f36447a22e7f70d4",
+          "ackMs": 50.484700000000885,
+          "launched": 1797616424365,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 4,
+          "executionMs": 1910,
+          "finishedOn": 1797616426325,
+          "attemptsMade": 1,
+          "endToEndMs": 1960
+        },
+        {
+          "id": "6b257328f36447a22e7f70d6",
+          "ackMs": 50.15720000000147,
+          "launched": 1797616424366,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 5,
+          "executionMs": 1907,
+          "finishedOn": 1797616426325,
+          "attemptsMade": 1,
+          "endToEndMs": 1959
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "repeat": 2,
+      "external": "local storage adapter",
+      "malwareScanner": "configured ClamAV",
+      "jobs": 6,
+      "successfulJobs": 6,
+      "successfulFiles": 6,
+      "ackMs": {
+        "n": 6,
+        "p50": 32.29619999999704,
+        "p95": 36.47639999999956,
+        "p99": 36.47639999999956,
+        "mean": 34.179583333333234,
+        "min": 31.92580000000453,
+        "max": 36.47639999999956
+      },
+      "waitMs": {
+        "n": 6,
+        "p50": 3,
+        "p95": 6,
+        "p99": 6,
+        "mean": 3.5,
+        "min": 2,
+        "max": 6
+      },
+      "executionMs": {
+        "n": 6,
+        "p50": 1952,
+        "p95": 2171,
+        "p99": 2171,
+        "mean": 1984.6666666666667,
+        "min": 1812,
+        "max": 2171
+      },
+      "endToEndMs": {
+        "n": 6,
+        "p50": 1985,
+        "p95": 2208,
+        "p99": 2208,
+        "mean": 2018.5,
+        "min": 1843,
+        "max": 2208
+      },
+      "wallMs": 6162.160499999998,
+      "jobsPerMinute": 58.42106838989346,
+      "samples": [
+        {
+          "id": "6b25732af36447a22e7f70e0",
+          "ackMs": 32.29619999999704,
+          "launched": 1797616426371,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 3,
+          "executionMs": 1812,
+          "finishedOn": 1797616428214,
+          "attemptsMade": 1,
+          "endToEndMs": 1843
+        },
+        {
+          "id": "6b25732af36447a22e7f70e2",
+          "ackMs": 35.80369999999675,
+          "launched": 1797616426372,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 2,
+          "executionMs": 1848,
+          "finishedOn": 1797616428255,
+          "attemptsMade": 1,
+          "endToEndMs": 1883
+        },
+        {
+          "id": "6b25732cf36447a22e7f70ec",
+          "ackMs": 36.47639999999956,
+          "launched": 1797616428285,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 3,
+          "executionMs": 2171,
+          "finishedOn": 1797616430491,
+          "attemptsMade": 1,
+          "endToEndMs": 2206
+        },
+        {
+          "id": "6b25732cf36447a22e7f70ee",
+          "ackMs": 36.45010000000184,
+          "launched": 1797616428286,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 6,
+          "executionMs": 2170,
+          "finishedOn": 1797616430494,
+          "attemptsMade": 1,
+          "endToEndMs": 2208
+        },
+        {
+          "id": "6b25732ef36447a22e7f70f8",
+          "ackMs": 32.1252999999997,
+          "launched": 1797616430536,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 2,
+          "executionMs": 1955,
+          "finishedOn": 1797616432522,
+          "attemptsMade": 1,
+          "endToEndMs": 1986
+        },
+        {
+          "id": "6b25732ef36447a22e7f70fa",
+          "ackMs": 31.92580000000453,
+          "launched": 1797616430537,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 5,
+          "executionMs": 1952,
+          "finishedOn": 1797616432522,
+          "attemptsMade": 1,
+          "endToEndMs": 1985
+        }
+      ]
+    },
+    {
+      "mode": "sync",
+      "repeat": 2,
+      "external": "local storage adapter",
+      "malwareScanner": "configured ClamAV",
+      "jobs": 6,
+      "successfulJobs": 6,
+      "successfulFiles": 6,
+      "ackMs": {
+        "n": 6,
+        "p50": 2013.0763000000006,
+        "p95": 2170.215299999996,
+        "p99": 2170.215299999996,
+        "mean": 2047.261683333333,
+        "min": 1933.251900000003,
+        "max": 2170.215299999996
+      },
+      "waitMs": {
+        "n": 6,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "executionMs": {
+        "n": 6,
+        "p50": 1982,
+        "p95": 2140,
+        "p99": 2140,
+        "mean": 2016.6666666666667,
+        "min": 1904,
+        "max": 2140
+      },
+      "endToEndMs": {
+        "n": 6,
+        "p50": 2011,
+        "p95": 2170,
+        "p99": 2170,
+        "mean": 2046.1666666666667,
+        "min": 1932,
+        "max": 2170
+      },
+      "wallMs": 6183.511299999998,
+      "jobsPerMinute": 58.21934860861338,
+      "samples": [
+        {
+          "id": "6b257330f36447a22e7f7104",
+          "ackMs": 1933.251900000003,
+          "launched": 1797616432543,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 1904,
+          "finishedOn": 1797616434475,
+          "attemptsMade": 1,
+          "endToEndMs": 1932
+        },
+        {
+          "id": "6b257330f36447a22e7f7106",
+          "ackMs": 1983.880799999999,
+          "launched": 1797616432544,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 1950,
+          "finishedOn": 1797616434527,
+          "attemptsMade": 1,
+          "endToEndMs": 1983
+        },
+        {
+          "id": "6b257332f36447a22e7f7110",
+          "ackMs": 2169.8657999999996,
+          "launched": 1797616434533,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2140,
+          "finishedOn": 1797616436702,
+          "attemptsMade": 1,
+          "endToEndMs": 2169
+        },
+        {
+          "id": "6b257332f36447a22e7f7112",
+          "ackMs": 2170.215299999996,
+          "launched": 1797616434534,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2140,
+          "finishedOn": 1797616436704,
+          "attemptsMade": 1,
+          "endToEndMs": 2170
+        },
+        {
+          "id": "6b257334f36447a22e7f711e",
+          "ackMs": 2013.2799999999988,
+          "launched": 1797616436709,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 1982,
+          "finishedOn": 1797616438720,
+          "attemptsMade": 1,
+          "endToEndMs": 2011
+        },
+        {
+          "id": "6b257334f36447a22e7f711c",
+          "ackMs": 2013.0763000000006,
+          "launched": 1797616436709,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 1984,
+          "finishedOn": 1797616438721,
+          "attemptsMade": 1,
+          "endToEndMs": 2012
+        }
+      ]
+    },
+    {
+      "mode": "sync",
+      "repeat": 3,
+      "external": "local storage adapter",
+      "malwareScanner": "configured ClamAV",
+      "jobs": 6,
+      "successfulJobs": 6,
+      "successfulFiles": 6,
+      "ackMs": {
+        "n": 6,
+        "p50": 2062.0027999999947,
+        "p95": 2605.2180000000008,
+        "p99": 2605.2180000000008,
+        "mean": 2194.4807833333325,
+        "min": 1919.4863000000041,
+        "max": 2605.2180000000008
+      },
+      "waitMs": {
+        "n": 6,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "executionMs": {
+        "n": 6,
+        "p50": 2031,
+        "p95": 2566,
+        "p99": 2566,
+        "mean": 2160.6666666666665,
+        "min": 1887,
+        "max": 2566
+      },
+      "endToEndMs": {
+        "n": 6,
+        "p50": 2060,
+        "p95": 2604,
+        "p99": 2604,
+        "mean": 2193.1666666666665,
+        "min": 1918,
+        "max": 2604
+      },
+      "wallMs": 6605.906499999997,
+      "jobsPerMinute": 54.49668414168443,
+      "samples": [
+        {
+          "id": "6b257336f36447a22e7f7128",
+          "ackMs": 2062.955099999999,
+          "launched": 1797616438732,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2033,
+          "finishedOn": 1797616440794,
+          "attemptsMade": 1,
+          "endToEndMs": 2062
+        },
+        {
+          "id": "6b257336f36447a22e7f712a",
+          "ackMs": 2062.0027999999947,
+          "launched": 1797616438733,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2031,
+          "finishedOn": 1797616440793,
+          "attemptsMade": 1,
+          "endToEndMs": 2060
+        },
+        {
+          "id": "6b257338f36447a22e7f7134",
+          "ackMs": 1919.839899999999,
+          "launched": 1797616440802,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 1888,
+          "finishedOn": 1797616442720,
+          "attemptsMade": 1,
+          "endToEndMs": 1918
+        },
+        {
+          "id": "6b257338f36447a22e7f7136",
+          "ackMs": 1919.4863000000041,
+          "launched": 1797616440802,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 1887,
+          "finishedOn": 1797616442721,
+          "attemptsMade": 1,
+          "endToEndMs": 1919
+        },
+        {
+          "id": "6b25733af36447a22e7f7140",
+          "ackMs": 2605.2180000000008,
+          "launched": 1797616442727,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2566,
+          "finishedOn": 1797616445331,
+          "attemptsMade": 1,
+          "endToEndMs": 2604
+        },
+        {
+          "id": "6b25733af36447a22e7f7142",
+          "ackMs": 2597.382599999997,
+          "launched": 1797616442727,
+          "valid": true,
+          "mode": "sync",
+          "files": 1,
+          "waitMs": 0,
+          "executionMs": 2559,
+          "finishedOn": 1797616445323,
+          "attemptsMade": 1,
+          "endToEndMs": 2596
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "repeat": 3,
+      "external": "local storage adapter",
+      "malwareScanner": "configured ClamAV",
+      "jobs": 6,
+      "successfulJobs": 6,
+      "successfulFiles": 6,
+      "ackMs": {
+        "n": 6,
+        "p50": 38.11160000000382,
+        "p95": 41.77180000000226,
+        "p99": 41.77180000000226,
+        "mean": 37.82911666666769,
+        "min": 32.10519999999087,
+        "max": 41.77180000000226
+      },
+      "waitMs": {
+        "n": 6,
+        "p50": 3,
+        "p95": 9,
+        "p99": 9,
+        "mean": 4.166666666666667,
+        "min": 1,
+        "max": 9
+      },
+      "executionMs": {
+        "n": 6,
+        "p50": 1962,
+        "p95": 2054,
+        "p99": 2054,
+        "mean": 1966.5,
+        "min": 1879,
+        "max": 2054
+      },
+      "endToEndMs": {
+        "n": 6,
+        "p50": 1995,
+        "p95": 2095,
+        "p99": 2095,
+        "mean": 2004,
+        "min": 1923,
+        "max": 2095
+      },
+      "wallMs": 6089.938100000014,
+      "jobsPerMinute": 59.11390133834023,
+      "samples": [
+        {
+          "id": "6b25733df36447a22e7f714c",
+          "ackMs": 41.6475999999966,
+          "launched": 1797616445367,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 4,
+          "executionMs": 1886,
+          "finishedOn": 1797616447292,
+          "attemptsMade": 1,
+          "endToEndMs": 1925
+        },
+        {
+          "id": "6b25733df36447a22e7f714e",
+          "ackMs": 41.77180000000226,
+          "launched": 1797616445368,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 9,
+          "executionMs": 1879,
+          "finishedOn": 1797616447291,
+          "attemptsMade": 1,
+          "endToEndMs": 1923
+        },
+        {
+          "id": "6b25733ff36447a22e7f715a",
+          "ackMs": 34.001900000002934,
+          "launched": 1797616447315,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 2,
+          "executionMs": 1962,
+          "finishedOn": 1797616449310,
+          "attemptsMade": 1,
+          "endToEndMs": 1995
+        },
+        {
+          "id": "6b25733ff36447a22e7f7158",
+          "ackMs": 32.10519999999087,
+          "launched": 1797616447316,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 1,
+          "executionMs": 1965,
+          "finishedOn": 1797616449311,
+          "attemptsMade": 1,
+          "endToEndMs": 1995
+        },
+        {
+          "id": "6b257341f36447a22e7f7164",
+          "ackMs": 39.33660000000964,
+          "launched": 1797616449337,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 6,
+          "executionMs": 2053,
+          "finishedOn": 1797616451432,
+          "attemptsMade": 1,
+          "endToEndMs": 2095
+        },
+        {
+          "id": "6b257341f36447a22e7f7166",
+          "ackMs": 38.11160000000382,
+          "launched": 1797616449338,
+          "valid": true,
+          "mode": "async",
+          "files": 1,
+          "waitMs": 3,
+          "executionMs": 2054,
+          "finishedOn": 1797616451429,
+          "attemptsMade": 1,
+          "endToEndMs": 2091
+        }
+      ]
+    }
+  ],
+  "reliability": [],
+  "moderation": null,
+  "aborted": null,
+  "finishedAt": "2026-12-18T17:54:11.466Z"
+}

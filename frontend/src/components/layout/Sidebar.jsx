@@ -6,7 +6,7 @@ import {
     IoSearchOutline, IoSearch,
     IoNotificationsOutline, IoNotifications,
     IoCloudUploadOutline, IoCloudUpload,
-    IoDocumentTextOutline, IoDocumentText,
+    IoDocumentTextOutline, IoDocumentText, IoBookmarkOutline, IoBookmark,
     IoTrophyOutline, IoTrophy,
     IoPersonOutline, IoPerson,
     IoSettingsOutline,
@@ -21,6 +21,7 @@ const navItems = [
     { path: '/notifications', label: 'Notifications', icon: IoNotificationsOutline, activeIcon: IoNotifications },
     { path: '/upload', label: 'Upload Notes', icon: IoCloudUploadOutline, activeIcon: IoCloudUpload },
     { path: '/my-notes', label: 'My Notes', icon: IoDocumentTextOutline, activeIcon: IoDocumentText },
+    { path: '/bookmarks', label: 'Bookmarks', icon: IoBookmarkOutline, activeIcon: IoBookmark },
     { path: '/leaderboard', label: 'Leaderboard', icon: IoTrophyOutline, activeIcon: IoTrophy },
     { path: '/profile', label: 'Profile', icon: IoPersonOutline, activeIcon: IoPerson },
 ];
@@ -36,7 +37,7 @@ const Sidebar = () => {
         <nav className="sidebar-left">
             <div className="sidebar-logo">
                 <img
-                    src="https://res.cloudinary.com/dp8vvk3gs/image/upload/v1780482270/Gemini_Generated_Image_py40enpy40enpy40-removebg-preview_last5o.png"
+                    src="/studybuddy-logo.png"
                     alt="Study Buddy Logo"
                     className="h-10 w-auto"
                 />
@@ -96,7 +97,7 @@ const Sidebar = () => {
                     </div>
                     <div className="user-info">
                         <div className="user-name">{dbUser.name}</div>
-                        <div className="user-handle">@{dbUser.section || 'user'}</div>
+                        <div className="user-handle">{dbUser.course || 'Student'} / Sem {dbUser.semester || '-'}</div>
                     </div>
                     <IoEllipsisHorizontal style={{ color: 'var(--text-secondary)', flexShrink: 0 }} />
                 </div>

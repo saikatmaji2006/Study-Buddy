@@ -5,7 +5,8 @@ const initCloudinary = () => {
   const key = process.env.CLOUD_KEY;
   const secret = process.env.CLOUD_SECRET;
 
-  if (!name || name === 'your_cloud_name') {
+  if (!name || name === 'your_cloud_name' || !key || !secret) {
+    if (process.env.NODE_ENV === 'production') throw new Error('Cloudinary credentials are required in production');
     console.warn('Cloudinary: No valid credentials. Preview uploads will be mocked.');
     return false;
   }

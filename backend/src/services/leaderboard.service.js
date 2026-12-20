@@ -1,9 +1,11 @@
 import Leaderboard from '../models/Leaderboard.js';
-import User from '../models/User.js';
+import mongoose from 'mongoose';
 import Post from '../models/Post.js';
+import { randomUUID } from 'node:crypto';
 
 const CACHE_TTL = 300; // 5 minutes
 const TOP_N = 50;
+const CACHE_VERSION = 'leaderboard:version';
 
 let redisGetter = null;
 const ensureRedis = async () => {
@@ -22,13 +24,16 @@ const ensureRedis = async () => {
  */
 export const getLeaderboard = async (limit = TOP_N) => {
   const redis = await ensureRedis();
-  const cacheKey = 'leaderboard';
+  let cacheKey;
 
   if (redis) {
     try {
-      const cached = await redis.get(cacheKey);
+      let version = await redis.get(CACHE_VERSION);
+      if (!version) { await redis.set(CACHE_VERSION, randomUUID(), 'NX'); version = await redis.get(CACHE_VERSION); }
+      cacheKey = version ? 'leaderboard:v3:' + version : null;
+      const cached = cacheKey ? await redis.get(cacheKey) : null;
       if (cached) {
-        return JSON.parse(cached);
+        return JSON.parse(cached).slice(0, limit);
       }
     } catch (err) {
       // Continue without cache
@@ -36,12 +41,12 @@ export const getLeaderboard = async (limit = TOP_N) => {
   }
 
   const entries = await Leaderboard.find()
-    .populate('user', 'name email avatar section course semester')
+    .populate('user', 'name avatar course semester')
     .sort({ rank: 1 })
-    .limit(limit)
+    .limit(TOP_N)
     .lean();
 
-  if (redis) {
+  if (redis && cacheKey) {
     try {
       await redis.setex(cacheKey, CACHE_TTL, JSON.stringify(entries));
     } catch (err) {
@@ -49,7 +54,7 @@ export const getLeaderboard = async (limit = TOP_N) => {
     }
   }
 
-  return entries;
+  return entries.slice(0, limit);
 };
 
 /**
@@ -58,49 +63,52 @@ export const getLeaderboard = async (limit = TOP_N) => {
 export const computeLeaderboard = async () => {
   console.log('Computing leaderboard...');
 
-  const aggregation = await Post.aggregate([
-    { $match: { visible: true, status: 'ready' } },
-    {
-      $group: {
-        _id: '$author',
-        totalThanks: { $sum: '$thanksCount' },
-        totalPosts: { $sum: 1 },
+  const lock = mongoose.connection.collection('leaderboardlocks');
+  try { await lock.updateOne({ _id: 'snapshot' }, { $setOnInsert: { revision: 0 } }, { upsert: true }); }
+  catch (error) { if (error.code !== 11000) throw error; }
+  const entries = await mongoose.connection.transaction(async session => {
+    // Serialize snapshot rebuilds across API replicas, including the scheduled rebuild.
+    await lock.updateOne({ _id: 'snapshot' }, { $inc: { revision: 1 } }, { session });
+    const aggregation = await Post.aggregate([
+      { $match: { visible: true, status: 'ready' } },
+      {
+        $group: {
+          _id: '$author',
+          totalThanks: { $sum: '$thanksCount' },
+          totalPosts: { $sum: 1 },
+        },
       },
-    },
-    { $sort: { totalThanks: -1 } },
-    { $limit: TOP_N },
-  ]);
+      { $lookup: { from: 'users', localField: '_id', foreignField: '_id', as: 'author' } },
+      { $match: { 'author.0': { $exists: true }, 'author.deletedAt': null } },
+      { $sort: { totalThanks: -1, _id: 1 } },
+      { $limit: TOP_N },
+    ]).session(session);
 
-  await Leaderboard.deleteMany({});
-
-  const entries = aggregation.map((entry, index) => ({
-    user: entry._id,
-    thanksCount: entry.totalThanks,
-    postsCount: entry.totalPosts,
-    rank: index + 1,
-    computedAt: new Date(),
-  }));
-
-  if (entries.length > 0) {
-    await Leaderboard.insertMany(entries);
-  }
-
-  for (const entry of aggregation) {
-    await User.findByIdAndUpdate(entry._id, {
+    const entries = aggregation.map((entry, index) => ({
+      user: entry._id,
       thanksCount: entry.totalThanks,
-    });
-  }
+      postsCount: entry.totalPosts,
+      rank: index + 1,
+      computedAt: new Date(),
+    }));
 
-  // Invalidate cache
-  try {
-    const redis = await ensureRedis();
-    if (redis) await redis.del('leaderboard');
-  } catch (err) {
-    // Silently fail
-  }
+    await Leaderboard.deleteMany({}, { session });
+    if (entries.length) await Leaderboard.insertMany(entries, { session });
+    return entries;
+  });
+  await invalidateLeaderboardCache();
 
   console.log(`Leaderboard computed: ${entries.length} entries`);
   return entries;
+};
+
+export const invalidateLeaderboardCache = async () => {
+  try {
+    const redis = await ensureRedis();
+    if (redis) await redis.set(CACHE_VERSION, randomUUID());
+  } catch (error) {
+    console.warn('Leaderboard cache invalidation failed:', error.message);
+  }
 };
 
 export default { getLeaderboard, computeLeaderboard };

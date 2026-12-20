@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "test": "HTTPS frontend",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "test": "SPA route fallback",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "test": "Immutable frontend assets",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "test": "API readiness through HTTPS reverse proxy",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "test": "Seeded semester catalog through gateway",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "test": "Protected API rejects anonymous request",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "test": "API errors stay JSON",
+      "status": 404,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

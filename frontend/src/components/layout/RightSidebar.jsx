@@ -1,40 +1,24 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { IoSearchOutline } from 'react-icons/io5';
 
 const RightSidebar = () => {
+    const [search, setSearch] = useState('');
+    const navigate = useNavigate();
+
+    const submit = (event) => {
+        event.preventDefault();
+        navigate(search.trim() ? `/explore?q=${encodeURIComponent(search.trim())}` : '/explore');
+    };
+
     return (
         <aside className="sidebar-right">
-            <div className="search-box">
-                <IoSearchOutline className="search-icon" />
-                <input
-                    type="text"
-                    className="search-input"
-                    placeholder="Search notes"
-                    id="search-notes"
-                />
-            </div>
-
-            <div className="info-panel">
-                <div className="info-panel-header">Trending Subjects</div>
-                <div className="info-panel-item">
-                    <div className="info-panel-item-meta">Computer Science · Trending</div>
-                    <div className="info-panel-item-title">Data Structures & Algorithms</div>
-                    <div className="info-panel-item-meta">42 notes shared</div>
-                </div>
-                <div className="info-panel-item">
-                    <div className="info-panel-item-meta">Mathematics · Trending</div>
-                    <div className="info-panel-item-title">Linear Algebra</div>
-                    <div className="info-panel-item-meta">28 notes shared</div>
-                </div>
-                <div className="info-panel-item">
-                    <div className="info-panel-item-meta">Electronics · Trending</div>
-                    <div className="info-panel-item-title">Digital Signal Processing</div>
-                    <div className="info-panel-item-meta">19 notes shared</div>
-                </div>
-                <div className="info-panel-footer">
-                    <a href="/explore" className="info-panel-link">Show more</a>
-                </div>
-            </div>
-
+            <form className="search-box" onSubmit={submit}>
+                <IoSearchOutline className="search-icon" aria-hidden="true" />
+                <input type="search" className="search-input" placeholder="Search notes"
+                    aria-label="Search notes" id="search-notes" maxLength={100}
+                    value={search} onChange={event => setSearch(event.target.value)} />
+            </form>
             <div className="info-panel">
                 <div className="info-panel-header">About Study Buddy</div>
                 <div className="info-panel-item">

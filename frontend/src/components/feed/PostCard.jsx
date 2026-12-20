@@ -1,14 +1,42 @@
 import { useState } from 'react';
-import { IoHeartOutline, IoHeart, IoDownloadOutline, IoBookmarkOutline, IoShareSocialOutline } from 'react-icons/io5';
+import { IoHeartOutline, IoHeart, IoDownloadOutline, IoBookmarkOutline, IoBookmark, IoShareSocialOutline } from 'react-icons/io5';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
 import toast from 'react-hot-toast';
 
 const PostCard = ({ post, onThanksUpdate }) => {
-    const { token, dbUser } = useAuth();
+    const { token, dbUser, updateBookmark } = useAuth();
     const [thanked, setThanked] = useState(post.thanks?.includes(dbUser?._id) || false);
     const [thanksCount, setThanksCount] = useState(post.thanksCount || 0);
     const [loading, setLoading] = useState(false);
+    const [savingBookmark, setSavingBookmark] = useState(false);
+    const [shareLink, setShareLink] = useState('');
+    const bookmarked = dbUser?.bookmarks?.includes(post._id) || false;
+    const published = post.visible && post.status === 'ready';
+
+    const handleBookmark = async () => {
+        if (savingBookmark || !token) return;
+        setSavingBookmark(true);
+        try {
+            const saved = await updateBookmark(post._id, !bookmarked);
+            toast.success(saved ? 'Note saved to bookmarks' : 'Bookmark removed');
+        } catch (error) {
+            toast.error(error.message || 'Could not update bookmark');
+        } finally {
+            setSavingBookmark(false);
+        }
+    };
+
+    const handleShare = async () => {
+        const url = new URL(`/posts/${post._id}`, window.location.origin).href;
+        setShareLink(url);
+        try {
+            await navigator.clipboard.writeText(url);
+            toast.success('Note link copied');
+        } catch {
+            toast('Copy the note link below');
+        }
+    };
 
     const author = post.author || {};
     const firstFile = post.files?.[0];
@@ -34,7 +62,9 @@ const PostCard = ({ post, onThanksUpdate }) => {
         if (loading || !token) return;
         setLoading(true);
         try {
-            const res = await api.post(`/posts/${post._id}/thanks`, {}, {
+            const res = await api.request({
+                method: thanked ? 'delete' : 'put',
+                url: `/posts/${post._id}/thanks`,
                 headers: { Authorization: `Bearer ${token}` },
             });
             setThanked(res.data.thanked);
@@ -46,12 +76,26 @@ const PostCard = ({ post, onThanksUpdate }) => {
         setLoading(false);
     };
 
-    const openFile = (file) => {
+    const openFile = async (file) => {
         if (!file.downloadUrl) {
             toast.error('File link not available');
             return;
         }
-        window.open(file.downloadUrl, '_blank');
+        const popup = window.open('about:blank', '_blank');
+        if (!popup) {
+            toast.error('Please allow popups to open files');
+            return;
+        }
+        popup.opener = null;
+        try {
+            const { data } = await api.get(`/posts/${post._id}`, { headers: { Authorization: `Bearer ${token}` } });
+            const fresh = data.post.files.find(item => item._id === file._id);
+            if (!fresh?.downloadUrl) throw new Error('File unavailable');
+            popup.location.replace(fresh.downloadUrl);
+        } catch {
+            popup.close();
+            toast.error('File unavailable');
+        }
     };
 
     const handleDownload = (e) => {
@@ -80,7 +124,7 @@ const PostCard = ({ post, onThanksUpdate }) => {
                     <span className="post-author-name">{author.name || 'Anonymous'}</span>
                     <span className="post-meta">
                         <span className="post-meta-dot">·</span>
-                        {author.section && <span>@{author.section}</span>}
+                        {author.course && <span>{author.course} / Sem {author.semester}</span>}
                         <span className="post-meta-dot">·</span>
                         <span>{timeAgo(post.createdAt)}</span>
                     </span>
@@ -154,8 +198,10 @@ const PostCard = ({ post, onThanksUpdate }) => {
                     <button
                         className={`action-btn ${thanked ? 'thanked' : ''}`}
                         onClick={handleThanks}
-                        disabled={loading}
+                        disabled={loading || !published}
                         title="Thanks"
+                        aria-label="Thanks"
+                        aria-pressed={thanked}
                     >
                         <span className="action-icon">{thanked ? <IoHeart /> : <IoHeartOutline />}</span>
                         {thanksCount > 0 && <span>{thanksCount}</span>}
@@ -166,15 +212,28 @@ const PostCard = ({ post, onThanksUpdate }) => {
                         {post.files?.length > 1 && <span>{post.files.length} files</span>}
                     </button>
 
-                    <button className="action-btn" title="Bookmark">
-                        <span className="action-icon"><IoBookmarkOutline /></span>
+                    <button className={`action-btn ${bookmarked ? 'thanked' : ''}`} title="Bookmark"
+                        aria-label="Bookmark" aria-pressed={bookmarked} disabled={savingBookmark || !published}
+                        onClick={handleBookmark}>
+                        <span className="action-icon">{bookmarked ? <IoBookmark /> : <IoBookmarkOutline />}</span>
                     </button>
 
-                    <button className="action-btn" title="Share">
+                    <button className="action-btn" title="Share" aria-label="Share" disabled={!published}
+                        onClick={handleShare}>
                         <span className="action-icon"><IoShareSocialOutline /></span>
                     </button>
                 </div>
 
+                {shareLink && (
+                    <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
+                        <input className="form-input" aria-label="Share link" readOnly value={shareLink}
+                            onFocus={event => event.target.select()} />
+                        <button className="btn btn-outline btn-sm" onClick={() => setShareLink('')}>Close</button>
+                    </div>
+                )}
+
+                {post.status === 'failed' && <p role="status">Upload failed. Please submit the files again.</p>}
+                {post.status === 'ready' && !post.visible && <p role="status">Awaiting moderation</p>}
                 {post.status === 'processing' && (
                     <div className="upload-progress" style={{ marginTop: 8 }}>
                         <div className="upload-progress-bar" style={{ width: '60%' }} />

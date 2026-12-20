@@ -3,17 +3,18 @@ import Notification from '../models/Notification.js';
 /**
  * Create a notification.
  */
-export const createNotification = async ({ recipient, sender = null, type, postId = null, message = '' }) => {
+export const createNotification = async ({ recipient, sender = null, type, postId = null, message = '' }, session = null) => {
   // Don't notify yourself
   if (sender && recipient.toString() === sender.toString()) return null;
 
-  return Notification.create({
+  const notification = new Notification({
     recipient,
     sender,
     type,
     postId,
     message,
   });
+  return notification.save({ session });
 };
 
 /**

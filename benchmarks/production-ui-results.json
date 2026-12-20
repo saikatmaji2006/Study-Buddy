@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Non-admin cannot access user directory",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Admin sees pending student and own admin role",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Search includes matching user only",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Status filter pending",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Pending user cannot be promoted before verification",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Verify user directly from directory",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Manage dialog fits desktop and mobile",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Grant admin access from Manage dialog",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Role filter selects admins",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Remove admin access from dialog",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Revoke verification then verify again from UI",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Administrator cannot remove own role, suspend or delete self",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Suspend user and deny ordinary app access",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Restore access and preserve verified status",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Delete account with confirmation and remove from directory",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Deleted identity cannot re-register or use an old token",
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "name": "Deleted user excluded from totals and directory",
+    "status": "PASS",
+    "note": ""
+  }
+]

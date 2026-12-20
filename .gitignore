@@ -11,3 +11,18 @@ coverage/
 .vscode/
 notes_ref.txt
 *.docx
+
+
+# Local configuration and credentials
+.env.*
+!.env.example
+!.env.deploy.example
+*.pem
+*.key
+service-account*.json
+firebase-adminsdk*.json
+
+# Generated reports and local test artifacts
+output/
+benchmarks/.local/
+*.pid

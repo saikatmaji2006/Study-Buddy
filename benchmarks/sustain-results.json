@@ -1,0 +1,248 @@
+{
+  "startedAt": "2026-12-18T12:52:02.640Z",
+  "options": {
+    "datasets": [
+      [
+        100000,
+        5000
+      ]
+    ],
+    "repetitions": 3,
+    "seconds": 30,
+    "fixedVus": 128,
+    "capacityVus": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "hardware": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     ",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 16309932032
+  },
+  "versions": {
+    "node": "v22.20.0",
+    "k6": "k6.exe v0.54.0 (commit/baba871c8a, go1.23.1, windows/amd64)",
+    "mongo": "7.0.48",
+    "redis": "7.4.12",
+    "packages": {
+      "express": "4.22.1",
+      "mongoose": "8.23.0",
+      "ioredis": "5.10.0",
+      "bullmq": "5.70.2",
+      "firebase-admin": "see backend lockfile",
+      "cloudinary": "2.9.0",
+      "nsfwjs": "see backend lockfile",
+      "@tensorflow/tfjs": "4.22.0",
+      "sharp": "see backend lockfile",
+      "multer": "1.4.5-lts.2",
+      "express-rate-limit": "see backend lockfile"
+    },
+    "mongoImage": "sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1",
+    "redisImage": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+  },
+  "datasets": [
+    {
+      "posts": 100000,
+      "users": 5000,
+      "visible": 90000,
+      "sections": 20,
+      "seedMs": 6589.403199999999
+    }
+  ],
+  "load": [
+    {
+      "dataset": 100000,
+      "vus": 128,
+      "cacheEnabled": true,
+      "repeat": 1,
+      "phase": "sustain",
+      "seconds": 30,
+      "requestCount": 14272,
+      "rps": 473.25188754121234,
+      "p50": 253.3059,
+      "p95": 357.14376999999996,
+      "p99": 390.633454,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 14272,
+        "feedReads": 0,
+        "authReads": 14272,
+        "mongoWrites": 0,
+        "hits": 14272,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 1,
+      "feedReadsPerRequest": 0,
+      "cacheHitRatio": 1,
+      "cpu": {
+        "apiCorePercent": 110.91506735276973,
+        "hostPercent": 43.21937610685557,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 276676608,
+        "peakApiHeapBytes": 183580968,
+        "hostUsedBytes": 14371504128
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "224MB / 75MB",
+          "CPUPerc": "0.26%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "a361364eae9f",
+          "MemPerc": "3.71%",
+          "MemUsage": "279.4MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "221MB / 278MB",
+          "PIDs": "47"
+        },
+        {
+          "BlockIO": "53.2kB / 0B",
+          "CPUPerc": "0.42%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "a52bc17450f7",
+          "MemPerc": "0.06%",
+          "MemUsage": "4.77MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "3.6MB / 295MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 30157.3018
+    },
+    {
+      "dataset": 100000,
+      "vus": 128,
+      "cacheEnabled": true,
+      "repeat": 2,
+      "phase": "sustain",
+      "seconds": 30,
+      "requestCount": 15325,
+      "rps": 508.1839704098915,
+      "p50": 241.0004,
+      "p95": 319.14435999999995,
+      "p99": 404.9358160000001,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 15325,
+        "feedReads": 0,
+        "authReads": 15325,
+        "mongoWrites": 0,
+        "hits": 15325,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 1,
+      "feedReadsPerRequest": 0,
+      "cacheHitRatio": 1,
+      "cpu": {
+        "apiCorePercent": 103.07827578291793,
+        "hostPercent": 44.46546248458206,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 277811200,
+        "peakApiHeapBytes": 185366712,
+        "hostUsedBytes": 14348861440
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "224MB / 94MB",
+          "CPUPerc": "0.23%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "a361364eae9f",
+          "MemPerc": "3.71%",
+          "MemUsage": "279.5MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "224MB / 287MB",
+          "PIDs": "47"
+        },
+        {
+          "BlockIO": "53.2kB / 0B",
+          "CPUPerc": "0.35%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "a52bc17450f7",
+          "MemPerc": "0.06%",
+          "MemUsage": "4.484MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "7.43MB / 611MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 30156.4018
+    },
+    {
+      "dataset": 100000,
+      "vus": 128,
+      "cacheEnabled": true,
+      "repeat": 3,
+      "phase": "sustain",
+      "seconds": 30,
+      "requestCount": 15420,
+      "rps": 511.33857475932115,
+      "p50": 243.25639999999999,
+      "p95": 301.42877500000003,
+      "p99": 334.421027,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 15420,
+        "feedReads": 0,
+        "authReads": 15420,
+        "mongoWrites": 0,
+        "hits": 15420,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 1,
+      "feedReadsPerRequest": 0,
+      "cacheHitRatio": 1,
+      "cpu": {
+        "apiCorePercent": 102.97104797205536,
+        "hostPercent": 41.46924616410941,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 282533888,
+        "peakApiHeapBytes": 191778352,
+        "hostUsedBytes": 14337441792
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "224MB / 94MB",
+          "CPUPerc": "0.30%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "a361364eae9f",
+          "MemPerc": "3.71%",
+          "MemUsage": "279.5MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "228MB / 295MB",
+          "PIDs": "47"
+        },
+        {
+          "BlockIO": "53.2kB / 0B",
+          "CPUPerc": "0.38%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "a52bc17450f7",
+          "MemPerc": "0.06%",
+          "MemUsage": "4.68MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "11.3MB / 929MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 30156.1446
+    }
+  ],
+  "mongo": [],
+  "queue": [],
+  "reliability": [],
+  "moderation": null,
+  "aborted": null,
+  "finishedAt": "2026-12-18T12:54:00.588Z"
+}

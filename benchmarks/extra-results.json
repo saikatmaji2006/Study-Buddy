@@ -1,0 +1,184 @@
+{
+  "reliability": [
+    {
+      "test": "Concurrent distinct users giving Thanks",
+      "repeat": 1,
+      "expected": 5,
+      "actualCount": 1,
+      "actualArray": 5,
+      "actualRelations": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "passed": false
+    },
+    {
+      "test": "Concurrent distinct users giving Thanks",
+      "repeat": 2,
+      "expected": 5,
+      "actualCount": 1,
+      "actualArray": 5,
+      "actualRelations": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "passed": false
+    },
+    {
+      "test": "Concurrent distinct users giving Thanks",
+      "repeat": 3,
+      "expected": 5,
+      "actualCount": 1,
+      "actualArray": 5,
+      "actualRelations": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "passed": false
+    },
+    {
+      "test": "Terminal missing-input worker failure",
+      "passed": true,
+      "attempts": 3,
+      "visible": false
+    }
+  ],
+  "actualCloudinary": [
+    {
+      "mode": "sync",
+      "repeat": 1,
+      "ackMs": 3891.6412999999993,
+      "waitMs": 0,
+      "executionMs": 3862,
+      "finishedOn": 1797598547529,
+      "endToEndMs": 3891,
+      "verified": true,
+      "files": 1,
+      "id": "6b252d4f09588c3d077fb3f5"
+    },
+    {
+      "mode": "async",
+      "repeat": 1,
+      "ackMs": 17.988900000003923,
+      "waitMs": 2,
+      "executionMs": 2906,
+      "finishedOn": 1797598551503,
+      "endToEndMs": 2923,
+      "verified": true,
+      "files": 1,
+      "id": "6b252d5409588c3d077fb401"
+    },
+    {
+      "mode": "async",
+      "repeat": 2,
+      "ackMs": 19.384500000000116,
+      "waitMs": 1,
+      "executionMs": 3181,
+      "finishedOn": 1797598555629,
+      "endToEndMs": 3200,
+      "verified": true,
+      "files": 1,
+      "id": "6b252d5809588c3d077fb422"
+    },
+    {
+      "mode": "sync",
+      "repeat": 2,
+      "ackMs": 2951.1012000000046,
+      "waitMs": 0,
+      "executionMs": 2934,
+      "finishedOn": 1797598559517,
+      "endToEndMs": 2950,
+      "verified": true,
+      "files": 1,
+      "id": "6b252d5c09588c3d077fb446"
+    },
+    {
+      "mode": "sync",
+      "repeat": 3,
+      "ackMs": 3372.094299999997,
+      "waitMs": 0,
+      "executionMs": 3357,
+      "finishedOn": 1797598564124,
+      "endToEndMs": 3371,
+      "verified": true,
+      "files": 1,
+      "id": "6b252d6009588c3d077fb452"
+    },
+    {
+      "mode": "async",
+      "repeat": 3,
+      "ackMs": 17.04019999999582,
+      "waitMs": 2,
+      "executionMs": 2950,
+      "finishedOn": 1797598568042,
+      "endToEndMs": 2967,
+      "verified": true,
+      "files": 1,
+      "id": "6b252d6509588c3d077fb45e"
+    }
+  ],
+  "cleanup": [
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    },
+    {
+      "removed": true,
+      "verifiedAbsent": true
+    }
+  ],
+  "errors": [],
+  "externalStatus": "configured account, six synthetic test uploads"
+}

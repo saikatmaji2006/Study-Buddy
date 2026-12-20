@@ -35,10 +35,14 @@ const userSchema = new mongoose.Schema(
       enum: ['pending', 'verified', 'banned'],
       default: 'pending',
     },
-    section: {
+    statusBeforeBan: {
       type: String,
-      trim: true,
-      default: '',
+      enum: ['pending', 'verified'],
+    },
+    deletedAt: {
+      type: Date,
+      default: null,
+      index: true,
     },
     course: {
       type: String,
@@ -60,6 +64,10 @@ const userSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    bookmarks: [{
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Post',
+    }],
     thanksCount: {
       type: Number,
       default: 0,
@@ -71,7 +79,7 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-userSchema.index({ section: 1 });
+userSchema.index({ course: 1, semester: 1 });
 userSchema.index({ role: 1, status: 1 });
 
 const User = mongoose.model('User', userSchema);

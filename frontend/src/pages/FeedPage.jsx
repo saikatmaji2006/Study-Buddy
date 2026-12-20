@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import FeedTabs from '../components/feed/FeedTabs';
 import PostCard from '../components/feed/PostCard';
@@ -14,14 +14,16 @@ const FeedPage = () => {
     const [hasMore, setHasMore] = useState(true);
     const [loading, setLoading] = useState(false);
     const [initialLoad, setInitialLoad] = useState(true);
+    const requestId = useRef(0);
 
     const fetchPosts = useCallback(async (pageNum = 1, reset = false) => {
         if (!token) return;
+        const current = ++requestId.current;
         setLoading(true);
 
         try {
             const endpoint = activeTab === 'foryou'
-                ? `/posts/section/${dbUser?.section || 'GENERAL'}`
+                ? '/posts/for-you'
                 : '/posts/global';
 
             const res = await api.get(endpoint, {
@@ -29,17 +31,20 @@ const FeedPage = () => {
                 headers: { Authorization: `Bearer ${token}` },
             });
 
+            if (current !== requestId.current) return;
             const newPosts = res.data.posts || [];
             setPosts((prev) => reset ? newPosts : [...prev, ...newPosts]);
             setHasMore(res.data.pagination?.hasMore || false);
             setPage(pageNum);
         } catch (err) {
-            console.error('Feed fetch error:', err);
+            if (current === requestId.current) console.error('Feed fetch error:', err);
         }
 
-        setLoading(false);
-        setInitialLoad(false);
-    }, [activeTab, token, dbUser]);
+        if (current === requestId.current) {
+            setLoading(false);
+            setInitialLoad(false);
+        }
+    }, [activeTab, token, dbUser?.course, dbUser?.semester]);
 
     useEffect(() => {
         setPosts([]);
@@ -47,6 +52,7 @@ const FeedPage = () => {
         setHasMore(true);
         setInitialLoad(true);
         fetchPosts(1, true);
+        return () => { requestId.current++; };
     }, [activeTab, fetchPosts]);
 
     const loadMore = () => {
@@ -97,7 +103,7 @@ const FeedPage = () => {
                     <div className="empty-state-icon"><IoDocumentTextOutline /></div>
                     <div className="empty-state-text">
                         {activeTab === 'foryou'
-                            ? 'No notes from your section yet. Be the first to share!'
+                            ? 'No notes from your course and semester yet. Be the first to share!'
                             : 'No notes shared yet. Start uploading!'}
                     </div>
                     <a href="/upload" className="btn btn-accent">Upload Notes</a>

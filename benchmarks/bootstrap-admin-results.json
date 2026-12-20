@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "test": "First registered administrator created",
+      "passed": true
+    },
+    {
+      "test": "First-admin bootstrap replay is idempotent",
+      "passed": true
+    },
+    {
+      "test": "Second bootstrap denied when administrator exists",
+      "activeAdmins": 1,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

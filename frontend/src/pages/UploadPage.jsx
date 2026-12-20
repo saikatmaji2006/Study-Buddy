@@ -1,10 +1,11 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { useNavigate } from 'react-router-dom';
 import { IoCloudUploadOutline, IoCloseOutline, IoDocumentOutline, IoImagesOutline } from 'react-icons/io5';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
+import AcademicFields from '../components/forms/AcademicFields';
 
 const UploadPage = () => {
     const { token, dbUser, isVerified } = useAuth();
@@ -15,7 +16,6 @@ const UploadPage = () => {
         semester: dbUser?.semester || '',
         year: dbUser?.year || '',
         session: dbUser?.session || '',
-        section: dbUser?.section || '',
         subject: '',
         teacher: '',
         description: '',
@@ -24,8 +24,11 @@ const UploadPage = () => {
     const [files, setFiles] = useState([]);
     const [uploading, setUploading] = useState(false);
     const [uploadProgress, setUploadProgress] = useState(0);
+    const requestId = useRef(null);
+    const submitting = useRef(false);
 
     const onDrop = useCallback((acceptedFiles) => {
+        requestId.current = null;
         const newFiles = acceptedFiles.map((f) => ({
             file: f,
             preview: f.type.startsWith('image/') ? URL.createObjectURL(f) : null,
@@ -54,6 +57,7 @@ const UploadPage = () => {
     });
 
     const removeFile = (index) => {
+        requestId.current = null;
         setFiles((prev) => {
             const removed = prev[index];
             if (removed.preview) URL.revokeObjectURL(removed.preview);
@@ -62,11 +66,13 @@ const UploadPage = () => {
     };
 
     const handleChange = (e) => {
+        requestId.current = null;
         setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (submitting.current) return;
 
         if (files.length === 0) {
             toast.error('Please select at least one file');
@@ -76,11 +82,13 @@ const UploadPage = () => {
             toast.error('Subject is required');
             return;
         }
-        if (!formData.section) {
-            toast.error('Section is required');
+        if (!formData.course || !formData.semester) {
+            toast.error('Select a course and semester');
             return;
         }
 
+        submitting.current = true;
+        requestId.current ||= crypto.randomUUID();
         setUploading(true);
         setUploadProgress(0);
 
@@ -95,6 +103,7 @@ const UploadPage = () => {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     'Content-Type': 'multipart/form-data',
+                    'Idempotency-Key': requestId.current,
                 },
                 onUploadProgress: (e) => {
                     const pct = Math.round((e.loaded / e.total) * 100);
@@ -102,12 +111,13 @@ const UploadPage = () => {
                 },
             });
 
-            toast.success('Upload queued for processing!');
+            toast.success('Upload received. Notes will publish after safety checks.');
             navigate('/');
         } catch (err) {
             toast.error(err.message || 'Upload failed');
         }
 
+        submitting.current = false;
         setUploading(false);
     };
 
@@ -178,32 +188,10 @@ const UploadPage = () => {
 
                 {/* Form Fields */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 20 }}>
-                    <div className="form-group">
-                        <label className="form-label" htmlFor="upload-course">Course *</label>
-                        <input
-                            type="text" id="upload-course" name="course" className="form-input"
-                            value={formData.course} onChange={handleChange} placeholder="e.g. B.Tech CSE"
-                            required
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label className="form-label" htmlFor="upload-section">Section *</label>
-                        <input
-                            type="text" id="upload-section" name="section" className="form-input"
-                            value={formData.section} onChange={handleChange} placeholder="e.g. CSE-A"
-                            required
-                        />
-                    </div>
+                    <AcademicFields prefix="upload" course={formData.course} semester={formData.semester} onChange={handleChange} />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
-                    <div className="form-group">
-                        <label className="form-label" htmlFor="upload-semester">Semester</label>
-                        <input
-                            type="text" id="upload-semester" name="semester" className="form-input"
-                            value={formData.semester} onChange={handleChange} placeholder="e.g. 4"
-                        />
-                    </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                     <div className="form-group">
                         <label className="form-label" htmlFor="upload-year">Year</label>
                         <input

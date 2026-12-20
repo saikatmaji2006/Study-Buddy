@@ -1,0 +1,56 @@
+{
+  "startedAt": "2026-12-18T13:18:32.551Z",
+  "options": {
+    "datasets": [
+      [
+        1000,
+        256
+      ]
+    ],
+    "repetitions": 3,
+    "seconds": 8,
+    "fixedVus": 16,
+    "capacityVus": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "hardware": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     ",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 16309932032
+  },
+  "versions": {
+    "node": "v22.20.0",
+    "k6": "k6.exe v0.54.0 (commit/baba871c8a, go1.23.1, windows/amd64)",
+    "mongo": "",
+    "redis": "",
+    "packages": {
+      "express": "4.22.1",
+      "mongoose": "9.13.6",
+      "ioredis": "5.10.0",
+      "bullmq": "5.70.2",
+      "firebase-admin": "see backend lockfile",
+      "cloudinary": "2.9.0",
+      "nsfwjs": "see backend lockfile",
+      "@tensorflow/tfjs": "4.22.0",
+      "sharp": "see backend lockfile",
+      "multer": "2.5.0",
+      "express-rate-limit": "see backend lockfile"
+    },
+    "mongoImage": "sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1",
+    "redisImage": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+  },
+  "datasets": [],
+  "load": [],
+  "mongo": [],
+  "queue": [],
+  "reliability": [],
+  "moderation": null,
+  "aborted": "TypeError: Cannot read properties of undefined (reading 'cert')\n    at initFirebase (file:///C:/Users/SAIKAT/Desktop/Notes%20Sharing%20Platform/backend/src/config/firebase.js:17:36)\n    at createBenchmarkApp (file:///C:/Users/SAIKAT/Desktop/Notes%20Sharing%20Platform/benchmarks/scripts/app.mjs:18:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///C:/Users/SAIKAT/Desktop/Notes%20Sharing%20Platform/benchmarks/scripts/run.mjs:121:7",
+  "finishedAt": "2026-12-18T13:18:42.451Z"
+}

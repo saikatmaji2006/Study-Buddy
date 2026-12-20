@@ -22,6 +22,9 @@ const LeaderboardPage = () => {
             setLoading(false);
         };
         fetchLeaderboard();
+        const timer = setInterval(fetchLeaderboard, 15000);
+        window.addEventListener('focus', fetchLeaderboard);
+        return () => { clearInterval(timer); window.removeEventListener('focus', fetchLeaderboard); };
     }, [token]);
 
     const getInitial = (name) => (name ? name.charAt(0).toUpperCase() : '?');
@@ -67,7 +70,7 @@ const LeaderboardPage = () => {
                             <div style={{ flex: 1, minWidth: 0 }}>
                                 <div className="user-name">{user.name || 'User'}</div>
                                 <div className="user-handle" style={{ fontSize: '0.8rem' }}>
-                                    {user.section} · {user.course}
+                                    {user.course} / Semester {user.semester}
                                 </div>
                             </div>
 

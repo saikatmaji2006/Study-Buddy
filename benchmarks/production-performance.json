@@ -1,0 +1,1365 @@
+{
+  "startedAt": "2026-12-18T13:25:51.553Z",
+  "options": {
+    "datasets": [
+      [
+        100000,
+        5000
+      ]
+    ],
+    "repetitions": 3,
+    "seconds": 8,
+    "fixedVus": 16,
+    "capacityVus": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "hardware": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     ",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 16309932032
+  },
+  "versions": {
+    "node": "v24.12.0",
+    "k6": "k6.exe v0.54.0 (commit/baba871c8a, go1.23.1, windows/amd64)",
+    "mongo": "7.0.48",
+    "redis": "7.4.12",
+    "packages": {
+      "express": "4.22.3",
+      "mongoose": "9.13.6",
+      "ioredis": "5.11.1",
+      "bullmq": "5.81.6",
+      "firebase-admin": "see backend lockfile",
+      "cloudinary": "2.9.0",
+      "nsfwjs": "see backend lockfile",
+      "@tensorflow/tfjs": "4.22.0",
+      "sharp": "see backend lockfile",
+      "multer": "2.5.0",
+      "express-rate-limit": "see backend lockfile"
+    },
+    "mongoImage": "sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1",
+    "redisImage": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+  },
+  "datasets": [
+    {
+      "posts": 100000,
+      "users": 5000,
+      "visible": 90000,
+      "sections": 20,
+      "seedMs": 6309.947199999999
+    }
+  ],
+  "load": [
+    {
+      "dataset": 100000,
+      "vus": 16,
+      "cacheEnabled": false,
+      "repeat": 1,
+      "phase": "cache",
+      "seconds": 8,
+      "requestCount": 774,
+      "rps": 95.45608089150554,
+      "p50": 169.7799,
+      "p95": 251.50349999999995,
+      "p99": 277.83903399999997,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 3064,
+        "feedReads": 2290,
+        "authReads": 774,
+        "mongoWrites": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 3.958656330749354,
+      "feedReadsPerRequest": 2.958656330749354,
+      "cacheHitRatio": null,
+      "cpu": {
+        "apiCorePercent": 76.48726706794318,
+        "hostPercent": 94.50971692253084,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 296665088,
+        "peakApiHeapBytes": 154090024,
+        "hostUsedBytes": 15311863808
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "3.98MB / 101MB",
+          "CPUPerc": "64.56%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "075745675a20",
+          "MemPerc": "7.01%",
+          "MemUsage": "528.2MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "89.1MB / 20.1MB",
+          "PIDs": "84"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.49%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "d36fa8c77e8c",
+          "MemPerc": "0.05%",
+          "MemUsage": "4.023MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "63.1kB / 531kB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 8108.441
+    },
+    {
+      "dataset": 100000,
+      "vus": 16,
+      "cacheEnabled": true,
+      "repeat": 1,
+      "phase": "cache",
+      "seconds": 8,
+      "requestCount": 4164,
+      "rps": 519.7442853123523,
+      "p50": 28.4324,
+      "p95": 44.59542,
+      "p99": 64.55,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 4164,
+        "feedReads": 0,
+        "authReads": 4164,
+        "mongoWrites": 0,
+        "hits": 4164,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 1,
+      "feedReadsPerRequest": 0,
+      "cacheHitRatio": 1,
+      "cpu": {
+        "apiCorePercent": 101.94915242410102,
+        "hostPercent": 59.569841194143734,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 365350912,
+        "peakApiHeapBytes": 195277472,
+        "hostUsedBytes": 15292755968
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "3.98MB / 101MB",
+          "CPUPerc": "0.40%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "075745675a20",
+          "MemPerc": "7.01%",
+          "MemUsage": "528.1MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "90.8MB / 23.2MB",
+          "PIDs": "84"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.38%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "d36fa8c77e8c",
+          "MemPerc": "0.07%",
+          "MemUsage": "4.984MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "1.59MB / 86.4MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 8011.6321
+    },
+    {
+      "dataset": 100000,
+      "vus": 16,
+      "cacheEnabled": true,
+      "repeat": 2,
+      "phase": "cache",
+      "seconds": 8,
+      "requestCount": 4510,
+      "rps": 562.601028050464,
+      "p50": 25.77815,
+      "p95": 42.54055,
+      "p99": 52.3165,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 4510,
+        "feedReads": 0,
+        "authReads": 4510,
+        "mongoWrites": 0,
+        "hits": 4510,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 1,
+      "feedReadsPerRequest": 0,
+      "cacheHitRatio": 1,
+      "cpu": {
+        "apiCorePercent": 97.30546913416067,
+        "hostPercent": 53.42917205989002,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 373456896,
+        "peakApiHeapBytes": 209367080,
+        "hostUsedBytes": 15284768768
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "3.98MB / 101MB",
+          "CPUPerc": "0.33%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "075745675a20",
+          "MemPerc": "7.00%",
+          "MemUsage": "527.3MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "92.6MB / 26.6MB",
+          "PIDs": "84"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.34%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "d36fa8c77e8c",
+          "MemPerc": "0.06%",
+          "MemUsage": "4.75MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "3.21MB / 179MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 8016.338
+    },
+    {
+      "dataset": 100000,
+      "vus": 16,
+      "cacheEnabled": false,
+      "repeat": 2,
+      "phase": "cache",
+      "seconds": 8,
+      "requestCount": 1135,
+      "rps": 139.50831982755543,
+      "p50": 116.5301,
+      "p95": 189.5384,
+      "p99": 218.65838200000013,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 4491,
+        "feedReads": 3356,
+        "authReads": 1135,
+        "mongoWrites": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 3.956828193832599,
+      "feedReadsPerRequest": 2.956828193832599,
+      "cacheHitRatio": null,
+      "cpu": {
+        "apiCorePercent": 78.0640664114417,
+        "hostPercent": 85.66568103415597,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 379711488,
+        "peakApiHeapBytes": 201522128,
+        "hostUsedBytes": 15315431424
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "3.98MB / 101MB",
+          "CPUPerc": "5.37%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "075745675a20",
+          "MemPerc": "7.45%",
+          "MemUsage": "560.9MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "95.1MB / 49.7MB",
+          "PIDs": "91"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.39%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "d36fa8c77e8c",
+          "MemPerc": "0.05%",
+          "MemUsage": "4.078MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "3.21MB / 179MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 8135.7155
+    },
+    {
+      "dataset": 100000,
+      "vus": 16,
+      "cacheEnabled": false,
+      "repeat": 3,
+      "phase": "cache",
+      "seconds": 8,
+      "requestCount": 1209,
+      "rps": 149.76879674274548,
+      "p50": 109.5911,
+      "p95": 161.37601999999995,
+      "p99": 211.518268000001,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 4784,
+        "feedReads": 3575,
+        "authReads": 1209,
+        "mongoWrites": 0,
+        "hits": 0,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 3.956989247311828,
+      "feedReadsPerRequest": 2.956989247311828,
+      "cacheHitRatio": null,
+      "cpu": {
+        "apiCorePercent": 85.14142079290866,
+        "hostPercent": 85.52401377052881,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 384397312,
+        "peakApiHeapBytes": 190584072,
+        "hostUsedBytes": 15100993536
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "3.98MB / 101MB",
+          "CPUPerc": "25.23%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "075745675a20",
+          "MemPerc": "7.00%",
+          "MemUsage": "527MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "97.8MB / 74.4MB",
+          "PIDs": "84"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.37%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "d36fa8c77e8c",
+          "MemPerc": "0.06%",
+          "MemUsage": "4.328MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "3.21MB / 179MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 8072.4425
+    },
+    {
+      "dataset": 100000,
+      "vus": 16,
+      "cacheEnabled": true,
+      "repeat": 3,
+      "phase": "cache",
+      "seconds": 8,
+      "requestCount": 4145,
+      "rps": 516.6030293576714,
+      "p50": 27.4138,
+      "p95": 47.6998,
+      "p99": 70.38760800000001,
+      "errorRate": 0,
+      "checkRate": 1,
+      "metrics": {
+        "mongoReads": 4145,
+        "feedReads": 0,
+        "authReads": 4145,
+        "mongoWrites": 0,
+        "hits": 4145,
+        "misses": 0
+      },
+      "mongoReadsPerRequest": 1,
+      "feedReadsPerRequest": 0,
+      "cacheHitRatio": 1,
+      "cpu": {
+        "apiCorePercent": 89.98783607874536,
+        "hostPercent": 69.25855150009555,
+        "sampleIntervalMs": 250
+      },
+      "memory": {
+        "peakApiRssBytes": 381276160,
+        "peakApiHeapBytes": 161656440,
+        "hostUsedBytes": 15269765120
+      },
+      "dockerStatsAfterRun": [
+        {
+          "BlockIO": "3.98MB / 102MB",
+          "CPUPerc": "24.74%",
+          "Container": "studybuddy-bench-mongo",
+          "ID": "075745675a20",
+          "MemPerc": "7.95%",
+          "MemUsage": "598.8MiB / 7.355GiB",
+          "Name": "studybuddy-bench-mongo",
+          "NetIO": "99.5MB / 77.5MB",
+          "PIDs": "91"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.57%",
+          "Container": "studybuddy-bench-redis",
+          "ID": "d36fa8c77e8c",
+          "MemPerc": "0.06%",
+          "MemUsage": "4.754MiB / 7.355GiB",
+          "Name": "studybuddy-bench-redis",
+          "NetIO": "4.73MB / 265MB",
+          "PIDs": "7"
+        }
+      ],
+      "testRunDurationMs": 8023.5689
+    }
+  ],
+  "mongo": [
+    {
+      "size": 100000,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "author": 1
+          },
+          "name": "author_1",
+          "background": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "section": 1
+          },
+          "name": "section_1",
+          "background": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "section": 1,
+            "createdAt": -1
+          },
+          "name": "section_1_createdAt_-1",
+          "background": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "createdAt": -1
+          },
+          "name": "createdAt_-1",
+          "background": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "visible": 1,
+            "status": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "name": "visible_1_status_1_createdAt_-1__id_-1",
+          "background": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "section": 1,
+            "visible": 1,
+            "status": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "name": "section_1_visible_1_status_1_createdAt_-1__id_-1",
+          "background": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "author": 1,
+            "createdAt": -1,
+            "_id": -1
+          },
+          "name": "author_1_createdAt_-1__id_-1",
+          "background": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "tags": 1
+          },
+          "name": "tags_1",
+          "background": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "status": 1,
+            "createdAt": 1
+          },
+          "name": "status_1_createdAt_1"
+        }
+      ],
+      "queries": [
+        {
+          "type": "global",
+          "mode": "indexed",
+          "repeat": 1,
+          "docsExamined": 20,
+          "keysExamined": 20,
+          "returned": 20,
+          "serverMs": 2,
+          "winningPlan": {
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "visible": 1,
+                  "status": 1,
+                  "createdAt": -1,
+                  "_id": -1
+                },
+                "indexName": "visible_1_status_1_createdAt_-1__id_-1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "visible": [],
+                  "status": [],
+                  "createdAt": [],
+                  "_id": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "visible": [
+                    "[true, true]"
+                  ],
+                  "status": [
+                    "[\"ready\", \"ready\"]"
+                  ],
+                  "createdAt": [
+                    "[MaxKey, MinKey]"
+                  ],
+                  "_id": [
+                    "[MaxKey, MinKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 2.371500000001106,
+            "p95": 4.339899999999034,
+            "p99": 4.339899999999034,
+            "mean": 2.659230000000025,
+            "min": 1.7836999999999534,
+            "max": 4.339899999999034
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "global",
+          "mode": "natural",
+          "repeat": 1,
+          "docsExamined": 100000,
+          "keysExamined": 0,
+          "returned": 20,
+          "serverMs": 99,
+          "winningPlan": {
+            "stage": "SORT",
+            "sortPattern": {
+              "createdAt": -1,
+              "_id": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 20,
+            "type": "simple",
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "status": {
+                      "$eq": "ready"
+                    }
+                  },
+                  {
+                    "visible": {
+                      "$eq": true
+                    }
+                  }
+                ]
+              },
+              "direction": "forward"
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 123.72890000000189,
+            "p95": 178.35499999999956,
+            "p99": 178.35499999999956,
+            "mean": 131.09390000000022,
+            "min": 99.26989999999932,
+            "max": 178.35499999999956
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "section",
+          "mode": "indexed",
+          "repeat": 1,
+          "docsExamined": 20,
+          "keysExamined": 20,
+          "returned": 20,
+          "serverMs": 1,
+          "winningPlan": {
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "section": 1,
+                  "visible": 1,
+                  "status": 1,
+                  "createdAt": -1,
+                  "_id": -1
+                },
+                "indexName": "section_1_visible_1_status_1_createdAt_-1__id_-1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "section": [],
+                  "visible": [],
+                  "status": [],
+                  "createdAt": [],
+                  "_id": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "section": [
+                    "[\"S02\", \"S02\"]"
+                  ],
+                  "visible": [
+                    "[true, true]"
+                  ],
+                  "status": [
+                    "[\"ready\", \"ready\"]"
+                  ],
+                  "createdAt": [
+                    "[MaxKey, MinKey]"
+                  ],
+                  "_id": [
+                    "[MaxKey, MinKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 4.7251000000032946,
+            "p95": 5.4025000000001455,
+            "p99": 5.4025000000001455,
+            "mean": 4.691800000000876,
+            "min": 3.8787999999985914,
+            "max": 5.4025000000001455
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "section",
+          "mode": "natural",
+          "repeat": 1,
+          "docsExamined": 100000,
+          "keysExamined": 0,
+          "returned": 20,
+          "serverMs": 114,
+          "winningPlan": {
+            "stage": "SORT",
+            "sortPattern": {
+              "createdAt": -1,
+              "_id": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 20,
+            "type": "simple",
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "section": {
+                      "$eq": "S02"
+                    }
+                  },
+                  {
+                    "status": {
+                      "$eq": "ready"
+                    }
+                  },
+                  {
+                    "visible": {
+                      "$eq": true
+                    }
+                  }
+                ]
+              },
+              "direction": "forward"
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 59.85399999999936,
+            "p95": 79.3878999999979,
+            "p99": 79.3878999999979,
+            "mean": 64.09233999999961,
+            "min": 44.745999999999185,
+            "max": 79.3878999999979
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "global",
+          "mode": "natural",
+          "repeat": 2,
+          "docsExamined": 100000,
+          "keysExamined": 0,
+          "returned": 20,
+          "serverMs": 105,
+          "winningPlan": {
+            "stage": "SORT",
+            "sortPattern": {
+              "createdAt": -1,
+              "_id": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 20,
+            "type": "simple",
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "status": {
+                      "$eq": "ready"
+                    }
+                  },
+                  {
+                    "visible": {
+                      "$eq": true
+                    }
+                  }
+                ]
+              },
+              "direction": "forward"
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 146.49049999999988,
+            "p95": 208.86449999999968,
+            "p99": 208.86449999999968,
+            "mean": 154.55461999999972,
+            "min": 100.77560000000085,
+            "max": 208.86449999999968
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "global",
+          "mode": "indexed",
+          "repeat": 2,
+          "docsExamined": 20,
+          "keysExamined": 20,
+          "returned": 20,
+          "serverMs": 0,
+          "winningPlan": {
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "visible": 1,
+                  "status": 1,
+                  "createdAt": -1,
+                  "_id": -1
+                },
+                "indexName": "visible_1_status_1_createdAt_-1__id_-1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "visible": [],
+                  "status": [],
+                  "createdAt": [],
+                  "_id": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "visible": [
+                    "[true, true]"
+                  ],
+                  "status": [
+                    "[\"ready\", \"ready\"]"
+                  ],
+                  "createdAt": [
+                    "[MaxKey, MinKey]"
+                  ],
+                  "_id": [
+                    "[MaxKey, MinKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 3.0024999999986903,
+            "p95": 3.5328999999983353,
+            "p99": 3.5328999999983353,
+            "mean": 3.0780799999996815,
+            "min": 2.639100000000326,
+            "max": 3.5328999999983353
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "section",
+          "mode": "natural",
+          "repeat": 2,
+          "docsExamined": 100000,
+          "keysExamined": 0,
+          "returned": 20,
+          "serverMs": 94,
+          "winningPlan": {
+            "stage": "SORT",
+            "sortPattern": {
+              "createdAt": -1,
+              "_id": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 20,
+            "type": "simple",
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "section": {
+                      "$eq": "S02"
+                    }
+                  },
+                  {
+                    "status": {
+                      "$eq": "ready"
+                    }
+                  },
+                  {
+                    "visible": {
+                      "$eq": true
+                    }
+                  }
+                ]
+              },
+              "direction": "forward"
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 71.14749999999913,
+            "p95": 97.56499999999869,
+            "p99": 97.56499999999869,
+            "mean": 74.48457999999955,
+            "min": 60.985899999999674,
+            "max": 97.56499999999869
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "section",
+          "mode": "indexed",
+          "repeat": 2,
+          "docsExamined": 20,
+          "keysExamined": 20,
+          "returned": 20,
+          "serverMs": 1,
+          "winningPlan": {
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "section": 1,
+                  "visible": 1,
+                  "status": 1,
+                  "createdAt": -1,
+                  "_id": -1
+                },
+                "indexName": "section_1_visible_1_status_1_createdAt_-1__id_-1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "section": [],
+                  "visible": [],
+                  "status": [],
+                  "createdAt": [],
+                  "_id": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "section": [
+                    "[\"S02\", \"S02\"]"
+                  ],
+                  "visible": [
+                    "[true, true]"
+                  ],
+                  "status": [
+                    "[\"ready\", \"ready\"]"
+                  ],
+                  "createdAt": [
+                    "[MaxKey, MinKey]"
+                  ],
+                  "_id": [
+                    "[MaxKey, MinKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 2.444500000001426,
+            "p95": 3.5846999999994296,
+            "p99": 3.5846999999994296,
+            "mean": 2.582600000000093,
+            "min": 1.939700000002631,
+            "max": 3.5846999999994296
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "global",
+          "mode": "indexed",
+          "repeat": 3,
+          "docsExamined": 20,
+          "keysExamined": 20,
+          "returned": 20,
+          "serverMs": 0,
+          "winningPlan": {
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "visible": 1,
+                  "status": 1,
+                  "createdAt": -1,
+                  "_id": -1
+                },
+                "indexName": "visible_1_status_1_createdAt_-1__id_-1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "visible": [],
+                  "status": [],
+                  "createdAt": [],
+                  "_id": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "visible": [
+                    "[true, true]"
+                  ],
+                  "status": [
+                    "[\"ready\", \"ready\"]"
+                  ],
+                  "createdAt": [
+                    "[MaxKey, MinKey]"
+                  ],
+                  "_id": [
+                    "[MaxKey, MinKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 3.308000000000902,
+            "p95": 6.703899999996793,
+            "p99": 6.703899999996793,
+            "mean": 3.7128299999996672,
+            "min": 2.670300000001589,
+            "max": 6.703899999996793
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "global",
+          "mode": "natural",
+          "repeat": 3,
+          "docsExamined": 100000,
+          "keysExamined": 0,
+          "returned": 20,
+          "serverMs": 177,
+          "winningPlan": {
+            "stage": "SORT",
+            "sortPattern": {
+              "createdAt": -1,
+              "_id": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 20,
+            "type": "simple",
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "status": {
+                      "$eq": "ready"
+                    }
+                  },
+                  {
+                    "visible": {
+                      "$eq": true
+                    }
+                  }
+                ]
+              },
+              "direction": "forward"
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 160.01000000000204,
+            "p95": 229.46199999999953,
+            "p99": 229.46199999999953,
+            "mean": 166.54401999999936,
+            "min": 131.38590000000113,
+            "max": 229.46199999999953
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "section",
+          "mode": "indexed",
+          "repeat": 3,
+          "docsExamined": 20,
+          "keysExamined": 20,
+          "returned": 20,
+          "serverMs": 0,
+          "winningPlan": {
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "section": 1,
+                  "visible": 1,
+                  "status": 1,
+                  "createdAt": -1,
+                  "_id": -1
+                },
+                "indexName": "section_1_visible_1_status_1_createdAt_-1__id_-1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "section": [],
+                  "visible": [],
+                  "status": [],
+                  "createdAt": [],
+                  "_id": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "section": [
+                    "[\"S02\", \"S02\"]"
+                  ],
+                  "visible": [
+                    "[true, true]"
+                  ],
+                  "status": [
+                    "[\"ready\", \"ready\"]"
+                  ],
+                  "createdAt": [
+                    "[MaxKey, MinKey]"
+                  ],
+                  "_id": [
+                    "[MaxKey, MinKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 2.3012999999991735,
+            "p95": 3.288800000002084,
+            "p99": 3.288800000002084,
+            "mean": 2.4921300000001794,
+            "min": 2.0472999999983585,
+            "max": 3.288800000002084
+          },
+          "resultCount": 20
+        },
+        {
+          "type": "section",
+          "mode": "natural",
+          "repeat": 3,
+          "docsExamined": 100000,
+          "keysExamined": 0,
+          "returned": 20,
+          "serverMs": 64,
+          "winningPlan": {
+            "stage": "SORT",
+            "sortPattern": {
+              "createdAt": -1,
+              "_id": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 20,
+            "type": "simple",
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "section": {
+                      "$eq": "S02"
+                    }
+                  },
+                  {
+                    "status": {
+                      "$eq": "ready"
+                    }
+                  },
+                  {
+                    "visible": {
+                      "$eq": true
+                    }
+                  }
+                ]
+              },
+              "direction": "forward"
+            }
+          },
+          "latencyMs": {
+            "n": 10,
+            "p50": 92.02770000000237,
+            "p95": 143.74759999999878,
+            "p99": 143.74759999999878,
+            "mean": 94.70422999999937,
+            "min": 65.48529999999664,
+            "max": 143.74759999999878
+          },
+          "resultCount": 20
+        }
+      ],
+      "leaderboard": [
+        {
+          "repeat": 1,
+          "computeMs": 346.21970000000147,
+          "onDemand": {
+            "latencyMs": {
+              "n": 5,
+              "p50": 312.0519999999997,
+              "p95": 370.16789999999673,
+              "p99": 370.16789999999673,
+              "mean": 329.3073199999999,
+              "min": 306.75,
+              "max": 370.16789999999673
+            },
+            "resultCount": 50
+          },
+          "snapshotDb": {
+            "latencyMs": {
+              "n": 10,
+              "p50": 6.437200000000303,
+              "p95": 10.988999999997759,
+              "p99": 10.988999999997759,
+              "mean": 6.974649999999383,
+              "min": 5.579499999999825,
+              "max": 10.988999999997759
+            },
+            "resultCount": 50
+          },
+          "snapshotRedis": {
+            "latencyMs": {
+              "n": 10,
+              "p50": 1.0636000000013155,
+              "p95": 1.5425999999970372,
+              "p99": 1.5425999999970372,
+              "mean": 1.135150000000067,
+              "min": 0.9300999999977648,
+              "max": 1.5425999999970372
+            },
+            "resultCount": 50
+          }
+        },
+        {
+          "repeat": 2,
+          "computeMs": 604.9978999999985,
+          "onDemand": {
+            "latencyMs": {
+              "n": 5,
+              "p50": 551.5684000000001,
+              "p95": 730.3280999999988,
+              "p99": 730.3280999999988,
+              "mean": 570.1057999999997,
+              "min": 490.9215000000004,
+              "max": 730.3280999999988
+            },
+            "resultCount": 50
+          },
+          "snapshotDb": {
+            "latencyMs": {
+              "n": 10,
+              "p50": 7.126399999997375,
+              "p95": 8.260300000001735,
+              "p99": 8.260300000001735,
+              "mean": 7.3428299999999584,
+              "min": 6.274399999998423,
+              "max": 8.260300000001735
+            },
+            "resultCount": 50
+          },
+          "snapshotRedis": {
+            "latencyMs": {
+              "n": 10,
+              "p50": 1.3604000000013912,
+              "p95": 1.882900000000518,
+              "p99": 1.882900000000518,
+              "mean": 1.4357200000002195,
+              "min": 1.3006999999997788,
+              "max": 1.882900000000518
+            },
+            "resultCount": 50
+          }
+        },
+        {
+          "repeat": 3,
+          "computeMs": 804.2885000000024,
+          "onDemand": {
+            "latencyMs": {
+              "n": 5,
+              "p50": 672.7678999999953,
+              "p95": 1016.7228000000032,
+              "p99": 1016.7228000000032,
+              "mean": 713.0437199999993,
+              "min": 532.1787000000004,
+              "max": 1016.7228000000032
+            },
+            "resultCount": 50
+          },
+          "snapshotDb": {
+            "latencyMs": {
+              "n": 10,
+              "p50": 6.030800000000454,
+              "p95": 8.558199999999488,
+              "p99": 8.558199999999488,
+              "mean": 6.606110000000626,
+              "min": 5.436199999996461,
+              "max": 8.558199999999488
+            },
+            "resultCount": 50
+          },
+          "snapshotRedis": {
+            "latencyMs": {
+              "n": 10,
+              "p50": 1.3173999999999069,
+              "p95": 1.7122999999992317,
+              "p99": 1.7122999999992317,
+              "mean": 1.3622399999985646,
+              "min": 1.0760000000009313,
+              "max": 1.7122999999992317
+            },
+            "resultCount": 50
+          }
+        }
+      ],
+      "leaderboardExplain": [
+        {
+          "stage": "$cursor",
+          "nReturned": 90000,
+          "executionTimeMillisEstimate": 197,
+          "cursorStats": {
+            "docsExamined": 90000,
+            "keysExamined": 90000
+          }
+        },
+        {
+          "stage": "$group",
+          "nReturned": 4500,
+          "executionTimeMillisEstimate": 238
+        },
+        {
+          "stage": "$lookup",
+          "nReturned": 4500,
+          "executionTimeMillisEstimate": 541
+        },
+        {
+          "stage": "$match",
+          "nReturned": 4500,
+          "executionTimeMillisEstimate": 541
+        },
+        {
+          "stage": "$sort",
+          "nReturned": 50,
+          "executionTimeMillisEstimate": 541
+        }
+      ]
+    }
+  ],
+  "queue": [],
+  "reliability": [],
+  "moderation": null,
+  "aborted": null,
+  "finishedAt": "2026-12-18T13:27:30.832Z"
+}

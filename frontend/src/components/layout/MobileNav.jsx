@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { IoHomeOutline, IoSearchOutline, IoNotificationsOutline, IoPersonOutline, IoAddOutline } from 'react-icons/io5';
+import { IoHomeOutline, IoSearchOutline, IoNotificationsOutline, IoPersonOutline, IoAddOutline, IoBookmarkOutline } from 'react-icons/io5';
 
 const MobileNav = () => {
     return (
@@ -15,6 +15,9 @@ const MobileNav = () => {
             </NavLink>
             <NavLink to="/notifications" className={({ isActive }) => `mobile-nav-item ${isActive ? 'active' : ''}`}>
                 <IoNotificationsOutline />
+            </NavLink>
+            <NavLink to="/bookmarks" aria-label="Bookmarks" className={({ isActive }) => `mobile-nav-item ${isActive ? 'active' : ''}`}>
+                <IoBookmarkOutline />
             </NavLink>
             <NavLink to="/profile" className={({ isActive }) => `mobile-nav-item ${isActive ? 'active' : ''}`}>
                 <IoPersonOutline />

@@ -1,5 +1,12 @@
 import 'dotenv/config';
 import express from 'express';
+import mongoose from 'mongoose';
+import Post from './models/Post.js';
+import Thanks from './models/Thanks.js';
+import AdminAudit from './models/AdminAudit.js';
+import Leaderboard from './models/Leaderboard.js';
+import Notification from './models/Notification.js';
+import { closeUploadQueue } from './services/upload.service.js';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
@@ -8,9 +15,11 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import connectDB from './config/db.js';
+import User from './models/User.js';
 import { initFirebase } from './config/firebase.js';
 import { initCloudinary } from './config/cloudinary.js';
 import { getRedis } from './config/redis.js';
+import { seedSemesters } from './services/semester.service.js';
 import { generalLimiter } from './middleware/rateLimiter.js';
 import { startUploadWorker } from './workers/upload.worker.js';
 import { startLeaderboardCron } from './jobs/leaderboardCron.js';
@@ -32,6 +41,9 @@ if (!fs.existsSync(tmpDir)) {
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const production = process.env.NODE_ENV === 'production';
+app.disable('x-powered-by');
+if (process.env.TRUST_PROXY_HOPS) app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS));
 
 // ── Middleware ──
 
@@ -47,7 +59,7 @@ app.use(cors({
 app.use(morgan('dev'));
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true, limit: '5mb' }));
-app.use(generalLimiter);
+
 
 // ── Routes ──
 
@@ -58,6 +70,17 @@ app.get('/api/health', (req, res) => {
     uptime: process.uptime(),
   });
 });
+
+app.get('/api/ready', async (_req, res) => {
+  try {
+    if (mongoose.connection.readyState !== 1) throw new Error('Database unavailable');
+    await Promise.all([mongoose.connection.db.command({ ping: 1 }), getRedis().ping()]);
+    res.json({ status: 'ready' });
+  } catch {
+    res.status(503).json({ status: 'unavailable' });
+  }
+});
+app.use('/api', generalLimiter);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/posts', postRoutes);
@@ -74,9 +97,10 @@ app.use((req, res) => {
 // ── Global Error Handler ──
 
 app.use((err, req, res, _next) => {
-  console.error('Unhandled error:', err);
+  if (res.headersSent) return _next(err);
+  console.error('Unhandled error:', err.message);
   res.status(err.status || 500).json({
-    error: process.env.NODE_ENV === 'production' ? 'Internal server error' : err.message,
+    error: err.status === 503 ? 'Service temporarily unavailable' : process.env.NODE_ENV === 'production' ? 'Request failed' : err.message,
   });
 });
 
@@ -84,36 +108,46 @@ app.use((err, req, res, _next) => {
 
 const start = async () => {
   try {
-    // Connect to MongoDB
-    await connectDB();
-
-    // Initialize services
+    if (production) {
+      for (const key of ['MONGODB_URI', 'REDIS_URL', 'FRONTEND_URL', 'UPLOAD_TMP_DIR']) {
+        if (!process.env[key]) throw new Error(key + ' is required in production');
+      }
+      if (new URL(process.env.FRONTEND_URL).protocol !== 'https:') throw new Error('Production frontend must use HTTPS');
+      if (!path.isAbsolute(process.env.UPLOAD_TMP_DIR)) throw new Error('UPLOAD_TMP_DIR must be absolute');
+      if (process.env.RUN_UPLOAD_WORKER === 'true' && !process.env.CLAMAV_HOST) throw new Error('CLAMAV_HOST is required for upload workers');
+    }
     initFirebase();
     initCloudinary();
-
-    // Initialize Redis
-    try {
-      getRedis();
-    } catch (err) {
-      console.warn('Redis not available. Caching and queues disabled.');
-    }
-
-    // Start background workers
-    try {
-      startUploadWorker();
-    } catch (err) {
-      console.warn('Upload worker failed to start:', err.message);
-    }
-
-    // Start cron jobs
-    startLeaderboardCron();
-
-    app.listen(PORT, () => {
-      console.log(`\n🚀 NotesShare API running on http://localhost:${PORT}`);
-      console.log(`📋 Health check: http://localhost:${PORT}/api/health\n`);
-    });
+    await connectDB();
+    await Promise.all([User, Post, Thanks, Leaderboard, Notification, AdminAudit].map(model => model.init()));
+    await seedSemesters();
+    await getRedis().ping();
+    const worker = process.env.RUN_UPLOAD_WORKER === 'true' || (!production && process.env.RUN_UPLOAD_WORKER !== 'false')
+      ? startUploadWorker() : null;
+    if (worker) await worker.waitUntilReady();
+    const stopCron = process.env.RUN_LEADERBOARD_CRON === 'true' || (!production && process.env.RUN_LEADERBOARD_CRON !== 'false')
+      ? startLeaderboardCron() : null;
+    const server = app.listen(PORT, () => console.log('StudyBuddy API listening on port ' + PORT));
+    let stopping = false;
+    const shutdown = async () => {
+      if (stopping) return;
+      stopping = true;
+      const deadline = setTimeout(() => process.exit(1), 30000);
+      deadline.unref();
+      stopCron?.();
+      server.closeIdleConnections?.();
+      await new Promise(resolve => server.close(resolve));
+      await worker?.close();
+      await closeUploadQueue();
+      await mongoose.disconnect();
+      getRedis().disconnect();
+      clearTimeout(deadline);
+      process.exit(0);
+    };
+    process.once('SIGINT', shutdown);
+    process.once('SIGTERM', shutdown);
   } catch (error) {
-    console.error('Fatal startup error:', error);
+    console.error('Fatal startup error:', error.message);
     process.exit(1);
   }
 };

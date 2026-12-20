@@ -1,0 +1,32 @@
+[
+  {
+    "test": "Transient storage failure and exponential retry",
+    "repeat": 1,
+    "passed": true,
+    "details": {
+      "attemptsMade": 2,
+      "endToEndMs": 7781,
+      "valid": true
+    }
+  },
+  {
+    "test": "Transient storage failure and exponential retry",
+    "repeat": 2,
+    "passed": true,
+    "details": {
+      "attemptsMade": 2,
+      "endToEndMs": 7561,
+      "valid": true
+    }
+  },
+  {
+    "test": "Transient storage failure and exponential retry",
+    "repeat": 3,
+    "passed": true,
+    "details": {
+      "attemptsMade": 2,
+      "endToEndMs": 7644,
+      "valid": true
+    }
+  }
+]

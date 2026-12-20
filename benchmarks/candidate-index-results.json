@@ -1,0 +1,137 @@
+[
+  {
+    "type": "global",
+    "repeat": 1,
+    "index": {
+      "visible": 1,
+      "status": 1,
+      "createdAt": -1,
+      "_id": -1
+    },
+    "docsExamined": 20,
+    "keysExamined": 20,
+    "returned": 20,
+    "latencyMs": {
+      "n": 10,
+      "p50": 3.861499999999978,
+      "p95": 5.934900000000198,
+      "p99": 5.934900000000198,
+      "mean": 4.213590000000113,
+      "min": 3.050100000000384,
+      "max": 5.934900000000198
+    }
+  },
+  {
+    "type": "global",
+    "repeat": 2,
+    "index": {
+      "visible": 1,
+      "status": 1,
+      "createdAt": -1,
+      "_id": -1
+    },
+    "docsExamined": 20,
+    "keysExamined": 20,
+    "returned": 20,
+    "latencyMs": {
+      "n": 10,
+      "p50": 2.566399999999703,
+      "p95": 3.268500000000131,
+      "p99": 3.268500000000131,
+      "mean": 2.6849100000001274,
+      "min": 2.2918999999992593,
+      "max": 3.268500000000131
+    }
+  },
+  {
+    "type": "global",
+    "repeat": 3,
+    "index": {
+      "visible": 1,
+      "status": 1,
+      "createdAt": -1,
+      "_id": -1
+    },
+    "docsExamined": 20,
+    "keysExamined": 20,
+    "returned": 20,
+    "latencyMs": {
+      "n": 10,
+      "p50": 2.790899999999965,
+      "p95": 3.2731999999996333,
+      "p99": 3.2731999999996333,
+      "mean": 2.9067200000000413,
+      "min": 2.6333000000004176,
+      "max": 3.2731999999996333
+    }
+  },
+  {
+    "type": "section",
+    "repeat": 1,
+    "index": {
+      "section": 1,
+      "visible": 1,
+      "status": 1,
+      "createdAt": -1,
+      "_id": -1
+    },
+    "docsExamined": 20,
+    "keysExamined": 20,
+    "returned": 20,
+    "latencyMs": {
+      "n": 10,
+      "p50": 3.208099999999831,
+      "p95": 4.535899999999856,
+      "p99": 4.535899999999856,
+      "mean": 3.4159299999999346,
+      "min": 2.991399999999885,
+      "max": 4.535899999999856
+    }
+  },
+  {
+    "type": "section",
+    "repeat": 2,
+    "index": {
+      "section": 1,
+      "visible": 1,
+      "status": 1,
+      "createdAt": -1,
+      "_id": -1
+    },
+    "docsExamined": 20,
+    "keysExamined": 20,
+    "returned": 20,
+    "latencyMs": {
+      "n": 10,
+      "p50": 3.4972999999999956,
+      "p95": 4.340299999999843,
+      "p99": 4.340299999999843,
+      "mean": 3.566390000000047,
+      "min": 3.2255999999997584,
+      "max": 4.340299999999843
+    }
+  },
+  {
+    "type": "section",
+    "repeat": 3,
+    "index": {
+      "section": 1,
+      "visible": 1,
+      "status": 1,
+      "createdAt": -1,
+      "_id": -1
+    },
+    "docsExamined": 20,
+    "keysExamined": 20,
+    "returned": 20,
+    "latencyMs": {
+      "n": 10,
+      "p50": 3.2973000000001775,
+      "p95": 4.090500000000247,
+      "p99": 4.090500000000247,
+      "mean": 3.425380000000223,
+      "min": 3.0582000000003973,
+      "max": 4.090500000000247
+    }
+  }
+]

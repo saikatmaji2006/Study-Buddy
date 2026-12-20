@@ -2,13 +2,15 @@ import express from 'express';
 import { authenticate } from '../middleware/auth.js';
 import { getUserNotifications, markAsRead, markAllAsRead } from '../services/notification.service.js';
 
+import { validatePagination, validateObjectId } from '../middleware/validate.js';
+
 const router = express.Router();
 
 /**
  * GET /api/notifications
  * Get user notifications.
  */
-router.get('/', authenticate, async (req, res) => {
+router.get('/', authenticate, validatePagination, async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 20;
@@ -24,7 +26,7 @@ router.get('/', authenticate, async (req, res) => {
  * PUT /api/notifications/:id/read
  * Mark a notification as read.
  */
-router.put('/:id/read', authenticate, async (req, res) => {
+router.put('/:id/read', authenticate, ...validateObjectId('id'), async (req, res) => {
   try {
     const notification = await markAsRead(req.params.id, req.user._id);
     if (!notification) return res.status(404).json({ error: 'Notification not found' });

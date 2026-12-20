@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "test": "Unverified user cannot upload",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "test": "Verified image",
+      "status": "ready",
+      "visible": true,
+      "flagged": false,
+      "scanned": true,
+      "passed": true
+    },
+    {
+      "test": "Verified PDF",
+      "status": "ready",
+      "visible": true,
+      "flagged": false,
+      "scanned": true,
+      "passed": true
+    },
+    {
+      "test": "Revoked user",
+      "status": "ready",
+      "visible": false,
+      "flagged": false,
+      "scanned": true,
+      "passed": true
+    },
+    {
+      "test": "Unverified user can read both automatically published posts",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "test": "Unverified user cannot read unpublished post",
+      "status": 404,
+      "passed": true
+    }
+  ],
+  "errors": []
+}
